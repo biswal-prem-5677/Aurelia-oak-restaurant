@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Priyabrata Biswal" />
+  <title>AURELIA &amp; OAK — Contemporary Wood-Fired Gastronomy | Built by Priyabrata Biswal</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#14100D',
+            espresso: '#1E1713',
+            mahogany: '#2C211B',
+            gold: '#F3C963',
+            goldBright: '#FFE8A3',
+            ember: '#E87E45',
+            burgundy: '#8C2738',
+            sage: '#386E52',
+            ivory: '#FFFDF9',
+            sand: '#DFD2C2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --pointer-x: 50vw;
+      --pointer-y: 30vh;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #14100D;
+      color: #FFFDF9;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(232, 126, 69, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(243, 201, 99, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 65%, rgba(140, 39, 56, 0.12), transparent 55%),
+        #14100D;
+      color: #FFFDF9;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Candlelight Spotlight */
+    .candlelight-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        680px circle at var(--pointer-x) var(--pointer-y),
+        rgba(243, 201, 99, 0.08),
+        rgba(232, 126, 69, 0.03) 40%,
+        transparent 75%
+      );
+    }
+
+    /* Top Scroll Hairline */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #E87E45, #F3C963, #FFE8A3);
+      box-shadow: 0 0 12px rgba(243, 201, 99, 0.75);
+    }
+
+    /* Entrance Velvet Curtain */
+    #curtainOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      pointer-events: none;
+    }
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, #16110E 0%, #261B15 100%);
+      border-bottom: 1px solid rgba(243, 201, 99, 0.25);
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #curtainOverlay.opened .curtain-left {
+      transform: translateX(-100%);
+    }
+    #curtainOverlay.opened .curtain-right {
+      transform: translateX(100%);
+    }
+    #curtainCrest {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+    #curtainCrest.hidden-crest {
+      opacity: 0;
+    }
+
+    /* Floating Parallax Culinary & Ember Objects */
+    .parallax-prop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.28;
+    }
+
+    /* Refined Luminous Section Divider */
+    .luminous-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .luminous-divider::before,
+    .luminous-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(243, 201, 99, 0.55), transparent);
+    }
+    .luminous-divider-diamond {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #FFE8A3, #E87E45);
+      box-shadow: 0 0 14px rgba(243, 201, 99, 0.8);
+    }
+
+    /* Elevated Luminous Cards */
+    .luminous-card {
+      background: linear-gradient(155deg, rgba(44, 33, 27, 0.92), rgba(26, 20, 16, 0.96));
+      border: 1px solid rgba(243, 201, 99, 0.22);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 253, 249, 0.08);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.32s ease;
+    }
+    .luminous-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(243, 201, 99, 0.55);
+      box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.85), 0 0 24px rgba(243, 201, 99, 0.14);
+    }
+
+    /* Gold Shimmer Action Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #F3C963 0%, #FFE8A3 50%, #E5B249 100%);
+      color: #14100D;
+      font-weight: 700;
+      box-shadow: 0 8px 24px -6px rgba(243, 201, 99, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(243, 201, 99, 0.78);
+    }
+
+    /* Marquee Ribbon */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLoop 34s linear infinite;
+    }
+    @keyframes marqueeLoop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Realistic Tabletop Candle Flame & Wine Shimmer */
+    @keyframes candleFlicker {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.96; }
+      35% { transform: translateX(-50%) scale(1.12, 0.92) rotate(3deg); opacity: 1; }
+      70% { transform: translateX(-50%) scale(0.94, 1.08) rotate(-1deg); opacity: 0.92; }
+    }
+    .realistic-flame {
+      animation: candleFlicker 1.6s ease-in-out infinite;
+      box-shadow: 0 0 18px 6px rgba(255, 195, 77, 0.75), 0 0 36px 14px rgba(232, 126, 69, 0.45);
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(6px); opacity: 0.2; }
+      50% { opacity: 0.95; }
+      100% { transform: translateY(-12px); opacity: 0; }
+    }
+    .champagne-bubble {
+      animation: bubbleRise 2.2s ease-in infinite;
+    }
+
+    /* 3D Tabletop Object Elevation */
+    .prop-3d-plate {
+      transform: perspective(480px) rotateX(20deg);
+      box-shadow:
+        0 20px 28px rgba(0, 0, 0, 0.9),
+        0 5px 0 #A89680,
+        0 8px 16px rgba(243, 201, 99, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+    .prop-3d-glass {
+      transform: perspective(420px) rotateX(18deg);
+      box-shadow:
+        0 16px 24px rgba(0, 0, 0, 0.85),
+        0 4px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /* Top Menu Dropdown */
+    .top-dropdown-panel {
+      display: none;
+    }
+    .top-dropdown-panel.open {
+      display: flex;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #14100D; }
+    ::-webkit-scrollbar-thumb { background: #3D2E25; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F3C963; }
+  </style>
+</head>
+<body class="selection:bg-gold selection:text-obsidian">
+
+  <!-- Ambient Candlelight & Scroll Progress -->
+  <div class="candlelight-ambient" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Monogrammed Velvet Curtain Entrance -->
+  <div id="curtainOverlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+  </div>
+  <div id="curtainCrest" aria-hidden="true">
+    <div class="text-center px-6">
+      <div class="w-20 h-20 mx-auto rounded-full border-2 border-gold flex items-center justify-center font-serif text-3xl font-bold text-goldBright shadow-[0_0_30px_rgba(243,201,99,0.5)]">
+        A&amp;O
+      </div>
+      <p class="mt-3 text-xs uppercase tracking-[0.28em] text-goldBright">Aurelia &amp; Oak • By Priyabrata Biswal</p>
+    </div>
+  </div>
+
+  <!-- Floating Scroll-Driven Culinary & Ember Objects -->
+  <svg class="parallax-prop top-36 left-6 w-14 h-14 text-gold" data-speed="0.35" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M22 10h20l-2 16c-1 7-6 11-8 11s-7-4-8-11L22 10z"/>
+    <path d="M32 37v17M23 54h18"/>
+  </svg>
+  <svg class="parallax-prop top-[38%] right-8 w-16 h-16 text-ember" data-speed="-0.4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M32 8c6 9 14 14 14 25a14 14 0 1 1-28 0c0-7 5-13 9-18 1 4 3 6 5 6 0-5 0-9 0-13z"/>
+  </svg>
+  <svg class="parallax-prop bottom-28 left-12 w-14 h-14 text-goldBright" data-speed="0.28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="32" cy="34" r="20"/>
+    <circle cx="32" cy="34" r="13"/>
+  </svg>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION BAR WITH MENU DROPDOWN, VIP PASSPORT & WHATSAPP -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-obsidian/88 border-b border-gold/20">
+    <div class="max-w-[1560px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Brand + Creator Signature -->
+      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-goldBright via-gold to-ember text-obsidian font-serif font-bold text-lg flex items-center justify-center shadow-[0_0_20px_rgba(243,201,99,0.45)]">
+          A&amp;O
+        </div>
+        <div>
+          <div class="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] text-ivory group-hover:text-gold transition">
+            AURELIA &amp; OAK
+          </div>
+          <div class="text-[10px] sm:text-xs tracking-wider text-gold font-medium">
+            Builder &amp; Creator: <span class="text-ivory font-semibold">Priyabrata Biswal</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Quick Links -->
+      <nav class="hidden xl:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-sand">
+        <a href="#table-architect" class="hover:text-gold transition">Build Your Table</a>
+        <a href="#tasting" class="hover:text-gold transition">Tasting</a>
+        <a href="#alacarte" class="hover:text-gold transition">Menu</a>
+        <a href="#packages" class="hover:text-gold transition">Combos &amp; Deals</a>
+        <a href="#calendar-booking" class="hover:text-gold transition">Calendar</a>
+        <a href="#reviews-social" class="hover:text-gold transition">Reviews</a>
+        <a href="#meals-tracker" class="hover:text-gold transition">Meals Tracker</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Menu Dropdown -->
+        <div class="relative" id="topMenuDropdownWrap">
+          <button
+            type="button"
+            id="topMenuBtn"
+            onclick="toggleTopMenu(event)"
+            class="px-3.5 py-2.5 rounded-xl bg-mahogany/90 border border-gold/30 text-ivory text-xs sm:text-sm font-medium hover:border-gold transition flex items-center gap-1.5 min-h-[44px] cursor-pointer"
+          >
+            <span>☰ Menu</span>
+            <span class="text-gold text-xs">▾</span>
+          </button>
+          <div
+            id="topMenuPanel"
+            class="top-dropdown-panel flex-col gap-1 absolute right-0 mt-2 w-64 rounded-2xl bg-espresso border border-gold/35 p-2 shadow-2xl z-50"
+          >
+            <a href="#table-architect" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>Drag &amp; Build Table</span><span class="text-gold">3D</span></a>
+            <a href="#tasting" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>7-Course Tasting</span><span class="text-gold">$215</span></a>
+            <a href="#alacarte" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>À La Carte Kitchen</span><span class="text-gold">12 Dishes</span></a>
+            <a href="#packages" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>Combos &amp; Steal Deals</span><span class="text-ember">Save 35%</span></a>
+            <a href="#calendar-booking" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>Calendar Booking</span><span class="text-gold">Live</span></a>
+            <a href="#reviews-social" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>Guest Reviews &amp; Social</span><span class="text-gold">4.9 ★</span></a>
+            <a href="#meals-tracker" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>Meals &amp; Order Tracker</span><span class="text-emerald-300">Live</span></a>
+            <a href="#vouchers-support" onclick="closeTopMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-mahogany text-sm text-ivory flex justify-between"><span>Gift Vouchers &amp; Support</span><span class="text-gold">24/7</span></a>
+          </div>
+        </div>
+
+        <!-- VIP Passport Login Button -->
+        <button
+          type="button"
+          id="vipLoginTrigger"
+          onclick="openLoginModal()"
+          class="px-3.5 py-2.5 rounded-xl bg-burgundy/80 border border-gold/35 text-ivory text-xs sm:text-sm font-medium hover:bg-burgundy transition min-h-[44px] cursor-pointer"
+        >
+          🔑 <span id="vipNavLabel">VIP Passport</span>
+        </button>
+
+        <!-- Direct WhatsApp Concierge -->
+        <a
+          href="https://wa.me/12125550194?text=Hello%20Aurelia%20%26%20Oak%20Concierge%2C%20I%20would%20like%20assistance%20with%20a%20table%20or%20custom%20feast."
+          target="_blank"
+          rel="noopener"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-800/85 border border-emerald-400/40 text-ivory text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition min-h-[44px]"
+        >
+          <span>💬 WhatsApp</span>
+        </a>
+
+        <!-- Bag / Order Drawer Button -->
+        <button
+          type="button"
+          onclick="openCartModal()"
+          class="px-3.5 py-2.5 rounded-xl bg-mahogany border border-gold/35 text-ivory text-xs sm:text-sm font-semibold hover:border-gold transition flex items-center gap-1.5 min-h-[44px] cursor-pointer"
+        >
+          <span>🛍️ Bag</span>
+          <span id="navCartCount" class="px-2 py-0.5 rounded-full bg-gold text-obsidian text-xs font-bold">0</span>
+        </button>
+
+        <!-- Reserve Button -->
+        <button
+          type="button"
+          onclick="openReservationModal()"
+          class="btn-gold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider min-h-[44px] cursor-pointer"
+        >
+          Reserve
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Booking & Order Notification Banner -->
+    <div id="liveNotificationBar" class="hidden bg-gradient-to-r from-emerald-950/95 via-mahogany/95 to-emerald-950/95 border-t border-gold/35 px-4 sm:px-8 py-2.5">
+      <div class="max-w-[1560px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5 text-ivory">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span id="liveNotificationText" class="font-medium"></span>
+        </div>
+        <button type="button" onclick="hideLiveBanner()" class="text-gold hover:text-ivory text-xs uppercase tracking-wider cursor-pointer">
+          Dismiss ✕
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION WITH BESPOKE 3D TASTING STAGE & RISING HEARTH EMBERS     -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-[95vh] flex flex-col justify-between pt-24 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        id="heroBgImage"
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/2A201A/F3C963?text=Aurelia+%26+Oak+SoHo'"
+        alt="Aurelia & Oak Candlelit Wood-Fired Dining Room"
+        class="w-full h-full object-cover object-center scale-105 opacity-45"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/96 via-obsidian/78 to-obsidian/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/65"></div>
+      <!-- Rising Golden Embers Particle Canvas -->
+      <canvas id="emberCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    </div>
+
+    <div class="relative z-10 max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 my-auto py-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Editorial Narrative & Custom Date/Time Strip -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="hero-stagger inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-mahogany/90 border border-gold/40 text-xs tracking-wider text-goldBright shadow-lg">
+          <span>✨ 212 Mercer Street, SoHo, NYC</span>
+          <span class="text-gold/50">•</span>
+          <span>Builder &amp; Creator: <strong>Priyabrata Biswal</strong></span>
+        </div>
+
+        <h1 class="hero-stagger font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-[5.1rem] font-bold leading-[1.03] tracking-tight text-ivory">
+          Where Candlelight Meets <span class="italic text-goldBright">White Oak</span> <span class="text-ember">Ember.</span>
+        </h1>
+
+        <p class="hero-stagger text-base sm:text-lg text-sand max-w-2xl leading-relaxed">
+          An interactive SoHo gastronomy experience crafted by <strong class="text-ivory">Priyabrata Biswal</strong>. Place real flickering candles, crystal wine glasses, and 3D porcelain dishes onto your custom table, or speak in English, Hindi, or Hinglish with <strong class="text-gold">Aurelia</strong>, your empathetic AI Maître D’.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#table-architect" class="btn-gold px-7 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider">
+            🕯️ Build Your Custom Table
+          </a>
+          <button type="button" onclick="toggleAureliaChat(true)" class="px-7 py-4 rounded-xl bg-burgundy/90 border border-gold/45 text-ivory text-xs sm:text-sm uppercase tracking-wider font-semibold hover:bg-burgundy transition cursor-pointer">
+            🎙️ Ask Aurelia (Voice &amp; Chat)
+          </button>
+          <a href="#packages" class="px-6 py-4 rounded-xl bg-mahogany/85 border border-gold/30 text-goldBright text-xs sm:text-sm uppercase tracking-wider font-semibold hover:border-gold transition">
+            🔥 Steal Deals &amp; Combos
+          </a>
+        </div>
+
+        <!-- Custom Date & Time Quick-Concierge Bar -->
+        <div class="hero-stagger luminous-card p-4 sm:p-5 max-w-2xl space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="uppercase tracking-[0.2em] text-gold font-bold">Instant Evening Seating Customizer</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setQuickResDate('tonight')" class="px-2.5 py-1 rounded-lg bg-mahogany border border-gold/25 text-ivory hover:border-gold cursor-pointer">Tonight</button>
+              <button type="button" onclick="setQuickResDate('tomorrow')" class="px-2.5 py-1 rounded-lg bg-mahogany border border-gold/25 text-ivory hover:border-gold cursor-pointer">Tomorrow</button>
+              <button type="button" onclick="setQuickResDate('friday')" class="px-2.5 py-1 rounded-lg bg-mahogany border border-gold/25 text-ivory hover:border-gold cursor-pointer">This Friday</button>
+              <button type="button" onclick="setQuickResDate('weekend')" class="px-2.5 py-1 rounded-lg bg-mahogany border border-gold/25 text-ivory hover:border-gold cursor-pointer">Weekend Gala</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input type="date" id="heroQuickDate" class="rounded-xl bg-obsidian border border-gold/30 px-3 py-2.5 text-xs text-ivory outline-none" />
+            <select id="heroQuickTime" class="rounded-xl bg-obsidian border border-gold/30 px-3 py-2.5 text-xs text-ivory outline-none">
+              <option value="5:30 PM • Golden Twilight">5:30 PM • Twilight</option>
+              <option value="7:00 PM • Candlelight First">7:00 PM • Candlelight</option>
+              <option value="8:30 PM • Hearth Peak" selected>8:30 PM • Hearth Peak</option>
+              <option value="10:00 PM • Late Velvet">10:00 PM • Late Velvet</option>
+            </select>
+            <select id="heroQuickZone" class="rounded-xl bg-obsidian border border-gold/30 px-3 py-2.5 text-xs text-ivory outline-none">
+              <option value="Main Hearth Room">Main Hearth Room</option>
+              <option value="Chef's Marble Counter">Chef's Counter</option>
+              <option value="Velvet Rose Alcove">Rose Alcove (Couple)</option>
+              <option value="Private Cellar Vault">Private Cellar Vault</option>
+            </select>
+            <button type="button" onclick="openReservationModal(true)" class="btn-gold rounded-xl py-2.5 px-4 text-xs uppercase tracking-wider cursor-pointer">
+              Lock Table →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive 3D-Tilting Editorial Hearth Showcase -->
+      <div class="lg:col-span-5 flex items-center justify-center hero-stagger">
+        <div
+          id="heroPlateStage"
+          onmousemove="tiltHeroPlate(event)"
+          onmouseleave="resetHeroPlate()"
+          class="relative w-full max-w-md cursor-pointer"
+        >
+          <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-ember/35 via-gold/25 to-burgundy/35 blur-2xl"></div>
+
+          <div class="relative rounded-3xl overflow-hidden border-2 border-gold/65 shadow-[0_30px_80px_rgba(0,0,0,0.85)] bg-espresso">
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.src='https://placehold.co/800x900/2A201A/F3C963?text=Aurelia+%26+Oak+Hearth'"
+              alt="Candlelit Wood-Fired Dining Sanctuary at Aurelia & Oak"
+              class="w-full h-[380px] sm:h-[430px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.22em] text-gold font-bold">950°F White Oak Hearth</div>
+                <div class="font-serif text-2xl font-bold text-ivory">SoHo Tasting Room &amp; Cellar</div>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-obsidian/90 border border-gold/50 text-goldBright text-xs font-bold shrink-0">
+                4.9 ★ Michelin Guide
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-Scrubbed Culinary Marquee Ribbon -->
+    <div class="relative z-10 border-y border-gold/25 bg-espresso/90 py-3.5 overflow-hidden">
+      <div class="marquee-track flex items-center gap-10 text-xs uppercase tracking-[0.26em] text-goldBright font-semibold">
+        <span>✦ 45-DAY DRY-AGED PRIME RIBEYE</span>
+        <span>✦ PHOTO-REALISTIC 3D TABLE &amp; CANDLE DESIGNER</span>
+        <span>✦ CREATED BY PRIYABRATA BISWAL</span>
+        <span>✦ EMPATHETIC VOICE MAÎTRE D’ (EN • HI • HINGLISH)</span>
+        <span>✦ EXCLUSIVE COUPLE, HOLIDAY &amp; EVENT PACKAGES</span>
+        <span>✦ 45-DAY DRY-AGED PRIME RIBEYE</span>
+        <span>✦ PHOTO-REALISTIC 3D TABLE &amp; CANDLE DESIGNER</span>
+        <span>✦ CREATED BY PRIYABRATA BISWAL</span>
+        <span>✦ EMPATHETIC VOICE MAÎTRE D’ (EN • HI • HINGLISH)</span>
+        <span>✦ EXCLUSIVE COUPLE, HOLIDAY &amp; EVENT PACKAGES</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE DRAG & BUILD YOUR OWN TABLE STUDIO                        -->
+  <!-- ===================================================================== -->
+  <section id="table-architect" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-gold font-bold">Interactive Floor &amp; Tabletop Designer</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-1">Drag &amp; Build Your Perfect Table</h2>
+          <p class="text-sand text-sm sm:text-base max-w-2xl mt-2">
+            Bring 1 to 12 velvet chairs, drag 3D flickering beeswax candles, crystal wine glasses, and all 12 porcelain dishes onto your table, and place your custom feast order in one tap.
+          </p>
+        </div>
+
+        <!-- Live Table Summary & Order Button -->
+        <div class="luminous-card p-4 sm:p-5 flex flex-wrap items-center gap-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-sand">Table Setup &amp; Feast</div>
+            <div id="tableBuilderSummary" class="font-serif text-2xl font-bold text-goldBright">Round Walnut • 4 Chairs • $177</div>
+          </div>
+          <button type="button" onclick="placeCustomTableOrder()" class="btn-gold px-5 py-3 rounded-xl text-xs uppercase tracking-wider min-h-[44px] cursor-pointer">
+            Place Table &amp; Feast Order
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <!-- Left Studio Controls & Draggable Object Palette -->
+        <div class="lg:col-span-4 luminous-card p-6 space-y-6 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div>
+              <label class="block text-xs uppercase tracking-[0.2em] text-gold font-bold mb-2.5">1. Choose Table Setting</label>
+              <div class="grid grid-cols-2 gap-2.5" id="tableShapeBtns">
+                <button type="button" onclick="setTableShape('round')" data-shape="round" class="table-shape-btn px-3 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs cursor-pointer">Round Candlelit</button>
+                <button type="button" onclick="setTableShape('royal')" data-shape="royal" class="table-shape-btn px-3 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer">Royal Walnut Long</button>
+                <button type="button" onclick="setTableShape('booth')" data-shape="booth" class="table-shape-btn px-3 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer">Hearthside Booth</button>
+                <button type="button" onclick="setTableShape('marble')" data-shape="marble" class="table-shape-btn px-3 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer">Chef's Marble Bar</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs uppercase tracking-[0.2em] text-gold font-bold">2. Bring Velvet Chairs / Guests</label>
+                <span id="chairCountBadge" class="px-2.5 py-0.5 rounded-full bg-gold/20 text-goldBright text-xs font-bold">4 Chairs</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="updateChairCount(-1)" class="w-11 h-11 rounded-xl bg-mahogany border border-gold/30 text-ivory font-bold text-lg hover:border-gold cursor-pointer">−</button>
+                <input type="range" id="chairSlider" min="1" max="12" value="4" oninput="updateChairCount(this.value, true)" class="flex-1 accent-amber-400 cursor-pointer" />
+                <button type="button" onclick="updateChairCount(1)" class="w-11 h-11 rounded-xl bg-mahogany border border-gold/30 text-ivory font-bold text-lg hover:border-gold cursor-pointer">+</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <label class="text-xs uppercase tracking-[0.2em] text-gold font-bold">3. Drag or Tap 3D Objects &amp; All 12 Menu Items</label>
+                <button type="button" onclick="resetTableBuilder()" class="text-xs text-ember hover:underline cursor-pointer">Clear Table</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1" id="draggablePalette"></div>
+            </div>
+          </div>
+
+          <p class="text-xs text-sand/85 border-t border-gold/15 pt-3">
+            Tip: Drag any candle, wine glass, or menu plate onto the tabletop—or drag placed objects around the table to arrange your exact layout.
+          </p>
+        </div>
+
+        <!-- Right Interactive Tabletop Canvas -->
+        <div
+          id="tableCanvasDropzone"
+          ondragover="event.preventDefault()"
+          ondrop="handleTableDrop(event)"
+          class="lg:col-span-8 luminous-card relative min-h-[540px] sm:min-h-[600px] overflow-hidden flex items-center justify-center p-6 select-none"
+          style="background: radial-gradient(circle at 50% 50%, rgba(232, 126, 69, 0.2), rgba(20, 16, 13, 0.96) 72%);"
+        >
+          <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs text-sand z-20 pointer-events-none">
+            <span class="px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30">SoHo Main Hearth Room • Live 3D Tabletop Canvas</span>
+            <span id="placedItemsCounter" class="px-3 py-1.5 rounded-full bg-obsidian/80 border border-gold/30 text-goldBright">2 items on table</span>
+          </div>
+
+          <!-- Dynamic Chairs Layer -->
+          <div id="chairsLayer" class="absolute inset-0 pointer-events-none"></div>
+
+          <!-- Tabletop Surface -->
+          <div
+            id="tableSurfaceGraphic"
+            class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-[#5C3D28] via-[#3E2718] to-[#24160D] border-4 border-gold/55 shadow-[0_25px_70px_rgba(0,0,0,0.9),inset_0_0_40px_rgba(243,201,99,0.2)] flex items-center justify-center transition-all duration-500"
+          >
+            <div class="text-center pointer-events-none opacity-45">
+              <div class="font-serif text-lg tracking-widest text-goldBright">AURELIA &amp; OAK</div>
+              <div class="text-[10px] uppercase tracking-widest text-sand">Drop Candles, Wine &amp; Dishes Here</div>
+            </div>
+          </div>
+
+          <!-- Placed Realistic Objects Layer -->
+          <div id="placedPropsLayer" class="absolute inset-0"></div>
+        </div>
+      </div>
+
+      <!-- Direct Table Purchase Bar with Live Price, Date & Time Slot + Item Removal -->
+      <div class="luminous-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-gold font-bold">Placed Table Items (Click ✕ to Remove)</div>
+            <div id="placedItemsManageList" class="flex flex-wrap gap-2 mt-2"></div>
+          </div>
+          <div class="text-left lg:text-right shrink-0">
+            <div class="text-[11px] uppercase tracking-wider text-sand">Live Table &amp; Feast Total</div>
+            <div id="tableLivePriceDisplay" class="font-serif text-3xl font-bold text-goldBright">$0.00</div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-gold/20 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <div>
+            <label for="tablePurchaseDate" class="block text-[11px] uppercase tracking-wider text-gold font-bold mb-1">Select Date</label>
+            <input type="date" id="tablePurchaseDate" class="w-full rounded-xl bg-obsidian border border-gold/30 px-3.5 py-2.5 text-xs sm:text-sm text-ivory outline-none" />
+          </div>
+          <div>
+            <label for="tablePurchaseTimeSlot" class="block text-[11px] uppercase tracking-wider text-gold font-bold mb-1">Available Time Slot</label>
+            <select id="tablePurchaseTimeSlot" class="w-full rounded-xl bg-obsidian border border-gold/30 px-3.5 py-2.5 text-xs sm:text-sm text-ivory outline-none">
+              <option value="5:30 PM • Golden Twilight">5:30 PM • Golden Twilight</option>
+              <option value="7:00 PM • Candlelight First">7:00 PM • Candlelight First</option>
+              <option value="8:30 PM • Hearth Peak" selected>8:30 PM • Hearth Peak</option>
+              <option value="10:00 PM • Velvet Late">10:00 PM • Velvet Late</option>
+            </select>
+          </div>
+          <div class="sm:pt-5">
+            <button type="button" onclick="purchaseBuiltTableSlot()" class="btn-gold w-full py-3.5 px-5 rounded-xl text-xs uppercase tracking-wider min-h-[44px] cursor-pointer">
+              Purchase Table Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- SEVEN-COURSE WOOD-FIRED TASTING RITUAL                                -->
+  <!-- ===================================================================== -->
+  <section id="tasting" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-gold font-bold">Chef's Seasonal Progression</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-1">Seven-Course Tasting Ritual</h2>
+        </div>
+
+        <div class="luminous-card p-4 flex flex-wrap items-center gap-4">
+          <div class="flex rounded-xl bg-obsidian p-1 border border-gold/25">
+            <button type="button" onclick="setPairingMode('tasting')" data-pair="tasting" class="pair-btn px-3.5 py-2 rounded-lg bg-gold text-obsidian font-bold text-xs cursor-pointer">Tasting ($215)</button>
+            <button type="button" onclick="setPairingMode('sommelier')" data-pair="sommelier" class="pair-btn px-3.5 py-2 rounded-lg text-sand text-xs cursor-pointer">+ Sommelier ($350)</button>
+            <button type="button" onclick="setPairingMode('botanical')" data-pair="botanical" class="pair-btn px-3.5 py-2 rounded-lg text-sand text-xs cursor-pointer">+ Botanical ($300)</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeTastingGuests(-1)" class="w-9 h-9 rounded-lg bg-mahogany border border-gold/30 text-ivory font-bold cursor-pointer">−</button>
+            <span class="text-xs text-sand px-1"><strong id="tastingGuestCount" class="text-ivory">2</strong> Guests</span>
+            <button type="button" onclick="changeTastingGuests(1)" class="w-9 h-9 rounded-lg bg-mahogany border border-gold/30 text-ivory font-bold cursor-pointer">+</button>
+          </div>
+
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-sand">Est. Total</div>
+            <div id="tastingEstimatedTotal" class="font-serif text-2xl font-bold text-goldBright">$430</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div id="tastingCourseList" class="lg:col-span-5 space-y-2.5"></div>
+        <div id="tastingCourseSpotlight" class="lg:col-span-7 luminous-card p-6 sm:p-8 flex flex-col justify-between"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- À LA CARTE WOOD-FIRED KITCHEN                                        -->
+  <!-- ===================================================================== -->
+  <section id="alacarte" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-gold font-bold">Hearth &amp; Raw Bar</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-1">À La Carte Kitchen</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="menuCategoryTabs">
+          <button type="button" onclick="setMenuCategory('all')" data-cat="all" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider cursor-pointer">All Dishes</button>
+          <button type="button" onclick="setMenuCategory('raw')" data-cat="raw" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Raw &amp; Starters</button>
+          <button type="button" onclick="setMenuCategory('shellfish')" data-cat="shellfish" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Shellfish</button>
+          <button type="button" onclick="setMenuCategory('wagyu')" data-cat="wagyu" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Dry-Aged &amp; Wagyu</button>
+          <button type="button" onclick="setMenuCategory('hearth')" data-cat="hearth" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Hearth Mains</button>
+          <button type="button" onclick="setMenuCategory('sides')" data-cat="sides" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Ember Sides</button>
+          <button type="button" onclick="setMenuCategory('cellar')" data-cat="cellar" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Cellar &amp; Cocktails</button>
+          <button type="button" onclick="setMenuCategory('dessert')" data-cat="dessert" class="menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Desserts</button>
+        </div>
+      </div>
+
+      <div id="alaCarteGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- EXCLUSIVE COUPLE, EVENT, HOLIDAY, WEEKEND & STEAL DEAL PACKAGES     -->
+  <!-- ===================================================================== -->
+  <section id="packages" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-ember font-bold">Curated Celebrations &amp; Flash Privileges</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-1">Couple, Event, Holiday &amp; Steal Deals</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="packageFilterTabs">
+          <button type="button" onclick="setPackageFilter('all')" data-pkg="all" class="pkg-filter-btn px-4 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider cursor-pointer">All Packages</button>
+          <button type="button" onclick="setPackageFilter('couple')" data-pkg="couple" class="pkg-filter-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Couple Packages</button>
+          <button type="button" onclick="setPackageFilter('event')" data-pkg="event" class="pkg-filter-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Event Combos</button>
+          <button type="button" onclick="setPackageFilter('holiday')" data-pkg="holiday" class="pkg-filter-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">Holiday &amp; Weekend</button>
+          <button type="button" onclick="setPackageFilter('steal')" data-pkg="steal" class="pkg-filter-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer">🔥 Steal Deals</button>
+        </div>
+      </div>
+
+      <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE CALENDAR BOOKING                                          -->
+  <!-- ===================================================================== -->
+  <section id="calendar-booking" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto space-y-8">
+      <div>
+        <span class="text-xs uppercase tracking-[0.24em] text-gold font-bold">Live Evening Availability</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-1">Calendar Table Booking</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-7 luminous-card p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="calendarMonthLabel" class="font-serif text-2xl font-bold text-goldBright"></h3>
+            <div class="flex gap-2">
+              <button type="button" onclick="shiftBookingMonth(-1)" class="px-3.5 py-2 rounded-xl bg-mahogany border border-gold/30 text-xs text-ivory hover:border-gold cursor-pointer">← Prev</button>
+              <button type="button" onclick="shiftBookingMonth(1)" class="px-3.5 py-2 rounded-xl bg-mahogany border border-gold/30 text-xs text-ivory hover:border-gold cursor-pointer">Next →</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-2 text-center text-[11px] uppercase tracking-wider text-gold font-bold">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div id="calendarDaysGrid" class="grid grid-cols-7 gap-2"></div>
+        </div>
+
+        <div class="lg:col-span-5 luminous-card p-6 space-y-4">
+          <div id="selectedCalendarDateDisplay" class="font-serif text-2xl font-bold text-goldBright"></div>
+          <input type="text" id="calGuestName" placeholder="Guest Name (e.g. Priyabrata Biswal)" class="w-full rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select id="calPartySize" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none">
+              <option value="2 Guests">2 Guests</option>
+              <option value="4 Guests" selected>4 Guests</option>
+              <option value="6 Guests">6 Guests</option>
+              <option value="8 Guests">8 Guests</option>
+            </select>
+            <select id="calTimeSlot" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none">
+              <option value="5:30 PM">5:30 PM</option>
+              <option value="7:00 PM">7:00 PM</option>
+              <option value="8:30 PM" selected>8:30 PM</option>
+              <option value="10:00 PM">10:00 PM</option>
+            </select>
+          </div>
+          <select id="calRoomZone" class="w-full rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none">
+            <option value="Main Hearth Room">Main Hearth Room</option>
+            <option value="Velvet Rose Alcove">Velvet Rose Alcove</option>
+            <option value="Chef's Marble Counter">Chef's Marble Counter</option>
+            <option value="Private Cellar Vault">Private Cellar Vault</option>
+          </select>
+          <button type="button" onclick="confirmInlineCalendarBooking()" class="btn-gold w-full py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+            Confirm Calendar Table
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- GUEST REVIEWS & SOCIAL MEDIA CHRONICLE                                -->
+  <!-- ===================================================================== -->
+  <section id="reviews-social" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-gold font-bold">Diner Impressions &amp; Channels</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-1">Guest Reviews &amp; Social Media</h2>
+        </div>
+        <div class="flex flex-wrap gap-2.5 text-xs">
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-mahogany border border-gold/30 text-ivory hover:border-gold">📸 Instagram</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-mahogany border border-gold/30 text-ivory hover:border-gold">▶️ YouTube</a>
+          <a href="https://x.com" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-mahogany border border-gold/30 text-ivory hover:border-gold">𝕏 X / Twitter</a>
+          <a href="https://wa.me/12125550194" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-800 border border-emerald-400/40 text-ivory">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+      <div class="luminous-card p-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <input type="text" id="reviewAuthorInput" placeholder="Your Name" class="md:col-span-3 rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        <input type="text" id="reviewTextInput" placeholder="Share your thoughts on the food, table builder, or Aurelia..." class="md:col-span-6 rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        <button type="button" onclick="addGuestReview()" class="btn-gold md:col-span-3 py-3.5 px-5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">Post Review</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- PREMIUM CUSTOMER MEALS & PREFERENCES TRACKER                          -->
+  <!-- ===================================================================== -->
+  <section id="meals-tracker" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.24em] text-gold font-bold">Live Kitchen Telemetry &amp; Palate Profile</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-1">Meals &amp; Preferences Tracker</h2>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="trackerSearchInput" value="AO-8492" placeholder="Order ID (e.g. AO-8492)" class="rounded-xl bg-espresso border border-gold/35 px-4 py-2.5 text-sm text-ivory outline-none" />
+          <button type="button" onclick="trackOrderByCode()" class="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">Track</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div class="lg:col-span-7 luminous-card p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-emerald-300 font-bold">● Live Hearth Status</span>
+              <h3 id="trackerOrderTitle" class="font-serif text-2xl sm:text-3xl font-bold text-ivory mt-0.5">Order #AO-8492 • Hearth Feast &amp; Ribeye</h3>
+            </div>
+            <button type="button" onclick="advanceTrackerStage()" class="px-4 py-2 rounded-xl bg-mahogany border border-gold/35 text-xs text-goldBright hover:border-gold cursor-pointer">
+              Simulate Next Stage →
+            </button>
+          </div>
+          <div id="trackerStagesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 luminous-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-ivory">Palate &amp; Saved Meals</h3>
+            <span id="trackerPrefBadge" class="text-[11px] text-gold font-semibold">Balanced Profile</span>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span>White Oak Smoke Intensity</span><span id="smokeValLabel" class="text-goldBright">Balanced (65%)</span></div>
+              <input type="range" min="0" max="100" value="65" oninput="updatePalatePref('Smoke', this.value, 'smokeValLabel')" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>Spice &amp; Ember Heat</span><span id="spiceValLabel" class="text-goldBright">Delicate (35%)</span></div>
+              <input type="range" min="0" max="100" value="35" oninput="updatePalatePref('Spice', this.value, 'spiceValLabel')" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+          </div>
+          <div id="savedFavoriteMeals" class="space-y-2 pt-2 border-t border-gold/15"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="luminous-divider"><span class="luminous-divider-diamond"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- DIGITAL GIFT VOUCHERS & 24/7 CONCIERGE CUSTOMER SUPPORT               -->
+  <!-- ===================================================================== -->
+  <section id="vouchers-support" class="reveal-section py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Digital Gift Vouchers -->
+      <div class="luminous-card p-6 sm:p-8 space-y-5">
+        <span class="text-xs uppercase tracking-[0.24em] text-gold font-bold">Gilded Dining Privileges</span>
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">Digital Gift Vouchers</h3>
+        <p class="text-sm text-sand">Send an instant embossed Aurelia &amp; Oak dining voucher valid across tasting menus, cellar bottles, and custom tables.</p>
+        <div class="grid grid-cols-4 gap-2.5" id="voucherDenoms">
+          <button type="button" onclick="selectVoucherDenom(100)" class="voucher-amt-btn py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory font-bold text-sm cursor-pointer">$100</button>
+          <button type="button" onclick="selectVoucherDenom(250)" class="voucher-amt-btn py-2.5 rounded-xl bg-gold text-obsidian font-bold text-sm cursor-pointer">$250</button>
+          <button type="button" onclick="selectVoucherDenom(500)" class="voucher-amt-btn py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory font-bold text-sm cursor-pointer">$500</button>
+          <button type="button" onclick="selectVoucherDenom(1000)" class="voucher-amt-btn py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory font-bold text-sm cursor-pointer">$1,000</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="voucherRecipient" placeholder="Recipient Name" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+          <input type="email" id="voucherEmail" placeholder="Recipient Email" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        </div>
+        <button type="button" onclick="issueVoucher()" class="btn-gold w-full py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+          Issue Instant Gift Voucher
+        </button>
+        <p id="voucherOutputMsg" class="text-xs text-emerald-300 font-medium"></p>
+      </div>
+
+      <!-- 24/7 Customer Support -->
+      <div class="luminous-card p-6 sm:p-8 space-y-5">
+        <span class="text-xs uppercase tracking-[0.24em] text-ember font-bold">Direct Hospitality Desk</span>
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">24/7 Customer Support</h3>
+        <p class="text-sm text-sand">Need private cellar arrangements, dietary accommodations, or immediate order help? Reach our SoHo desk or chat on WhatsApp.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="supportGuestName" placeholder="Your Name" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+          <select id="supportCategory" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none">
+            <option value="Table & Event Custom">Table &amp; Event Custom</option>
+            <option value="Live Order Assistance">Live Order Assistance</option>
+            <option value="Allergies & Dietary">Allergies &amp; Dietary</option>
+            <option value="Gift Voucher Help">Gift Voucher Help</option>
+          </select>
+        </div>
+        <textarea id="supportMessage" rows="2" placeholder="How may our concierge assist you tonight?" class="w-full rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none"></textarea>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="submitSupportTicket()" class="btn-gold flex-1 py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+            Send Priority Ticket
+          </button>
+          <a href="https://wa.me/12125550194?text=Hello%20Aurelia%20%26%20Oak%20Support" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-xl bg-emerald-800 border border-emerald-400/40 text-ivory text-xs uppercase tracking-wider font-semibold">
+            WhatsApp Live
+          </a>
+        </div>
+        <p id="supportOutputMsg" class="text-xs text-emerald-300 font-medium"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER WITH CREATOR SIGNATURE                                         -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-gold/25 bg-espresso/95 py-12 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-[1560px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <div class="font-serif text-2xl font-bold tracking-[0.16em] text-ivory">AURELIA &amp; OAK</div>
+        <p class="text-xs text-sand mt-1">212 Mercer Street, SoHo, New York, NY 10012 • (212) 555-0194</p>
+      </div>
+      <div class="px-5 py-2.5 rounded-full bg-mahogany border border-gold/35 text-xs text-goldBright">
+        Designed, Engineered &amp; Created by <strong>Priyabrata Biswal</strong>
+      </div>
+      <div class="text-xs text-sand">
+        © 2026 Aurelia &amp; Oak Hospitality Group. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VELVET KEY & TASTING PASSPORT LOGIN MODAL                             -->
+  <!-- ===================================================================== -->
+  <div id="vipLoginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luminous-card max-w-md w-full p-6 sm:p-8 space-y-5 relative">
+      <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 text-sand hover:text-ivory text-lg cursor-pointer">✕</button>
+      <div class="text-center space-y-1">
+        <div class="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-goldBright to-ember text-obsidian font-serif font-bold text-xl flex items-center justify-center">🔑</div>
+        <h3 class="font-serif text-3xl font-bold text-ivory">Velvet Key Passport</h3>
+        <p class="text-xs text-sand">Unlock saved tables, palate memory &amp; 15% VIP Member privileges.</p>
+      </div>
+
+      <div class="space-y-3">
+        <input type="text" id="vipGuestName" placeholder="Your Full Name (e.g. Priyabrata Biswal)" class="w-full rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        <input type="email" id="vipGuestEmail" placeholder="Email or Phone Number" class="w-full rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-gold font-bold mb-1.5">Choose Your Culinary Flavor Seal</label>
+          <div class="grid grid-cols-2 gap-2" id="flavorSealGrid">
+            <button type="button" onclick="selectFlavorSeal('Truffle & Gold')" class="seal-btn px-3 py-2 rounded-xl bg-gold text-obsidian font-bold text-xs cursor-pointer">🍄 Truffle &amp; Gold</button>
+            <button type="button" onclick="selectFlavorSeal('Smoked Bourbon')" class="seal-btn px-3 py-2 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer">🥃 Smoked Bourbon</button>
+            <button type="button" onclick="selectFlavorSeal('Saffron & Rose')" class="seal-btn px-3 py-2 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer">🌸 Saffron &amp; Rose</button>
+            <button type="button" onclick="selectFlavorSeal('Sea Salt & Yuzu')" class="seal-btn px-3 py-2 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer">🍋 Sea Salt &amp; Yuzu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button type="button" onclick="submitVipLogin()" class="btn-gold flex-1 py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer">Unlock Passport</button>
+        <button type="button" onclick="demoVipLogin()" class="px-4 py-3 rounded-xl bg-burgundy text-ivory text-xs font-semibold cursor-pointer">1-Click Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- RESERVATION MODAL                                                     -->
+  <!-- ===================================================================== -->
+  <div id="reservationModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luminous-card max-w-lg w-full p-6 sm:p-8 space-y-5 relative">
+      <button type="button" onclick="closeReservationModal()" class="absolute top-4 right-4 text-sand hover:text-ivory text-lg cursor-pointer">✕</button>
+      <div>
+        <span class="text-xs uppercase tracking-widest text-gold font-bold">SoHo Flagship Concierge</span>
+        <h3 class="font-serif text-3xl font-bold text-ivory">Confirm Your Table</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input type="text" id="resModalName" placeholder="Full Name" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        <input type="tel" id="resModalPhone" placeholder="US Phone (212) 555-0199" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        <input type="date" id="resModalDate" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none" />
+        <select id="resModalTime" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none">
+          <option value="5:30 PM • Golden Twilight">5:30 PM • Golden Twilight</option>
+          <option value="7:00 PM • Candlelight First">7:00 PM • Candlelight First</option>
+          <option value="8:30 PM • Hearth Peak" selected>8:30 PM • Hearth Peak</option>
+          <option value="10:00 PM • Late Velvet">10:00 PM • Late Velvet</option>
+        </select>
+        <select id="resModalGuests" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none">
+          <option value="2 Guests">2 Guests</option>
+          <option value="4 Guests" selected>4 Guests</option>
+          <option value="6 Guests">6 Guests</option>
+          <option value="8 Guests">8 Guests</option>
+          <option value="12 Guests">12 Guests (Private Vault)</option>
+        </select>
+        <select id="resModalZone" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm text-ivory outline-none">
+          <option value="Main Hearth Room">Main Hearth Room</option>
+          <option value="Chef's Marble Counter">Chef's Marble Counter</option>
+          <option value="Velvet Rose Alcove">Velvet Rose Alcove</option>
+          <option value="Private Cellar Vault">Private Cellar Vault</option>
+        </select>
+      </div>
+      <button type="button" onclick="confirmModalReservation()" class="btn-gold w-full py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+        Confirm Reservation &amp; Send Alert
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DISH PROVENANCE & SOMMELIER PAIRING MODAL                             -->
+  <!-- ===================================================================== -->
+  <div id="dishModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="luminous-card max-w-lg w-full overflow-hidden relative">
+      <button type="button" onclick="closeDishModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-obsidian/85 text-ivory hover:text-gold cursor-pointer">✕</button>
+      <img id="dishModalImg" src="" alt="" class="w-full h-56 object-cover" />
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="dishModalBadge" class="text-[10px] uppercase tracking-widest text-gold font-bold"></span>
+            <h3 id="dishModalTitle" class="font-serif text-3xl font-bold text-ivory"></h3>
+          </div>
+          <span id="dishModalPrice" class="font-serif text-2xl font-bold text-goldBright"></span>
+        </div>
+        <p id="dishModalDesc" class="text-sm text-sand"></p>
+        <div class="p-3.5 rounded-xl bg-obsidian/80 border border-gold/20 text-xs space-y-1">
+          <div class="text-gold font-bold">Farm &amp; Hearth Provenance:</div>
+          <div id="dishModalProvenance" class="text-sand"></div>
+          <div class="text-ember font-bold pt-1">Sommelier Pairing:</div>
+          <div id="dishModalPairing" class="text-ivory"></div>
+        </div>
+        <button type="button" id="dishModalAddBtn" class="btn-gold w-full py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+          Add Dish to Order Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ORDER BAG & LIVE TRACKER DRAWER MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex justify-end">
+    <div class="w-full max-w-md bg-espresso border-l border-gold/30 h-full p-6 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-gold/20 pb-3">
+          <h3 class="font-serif text-2xl font-bold text-ivory">Your Feast Bag</h3>
+          <button type="button" onclick="closeCartModal()" class="text-sand hover:text-ivory text-lg cursor-pointer">✕</button>
+        </div>
+        <div id="cartItemsList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="border-t border-gold/25 pt-4 space-y-3">
+        <div class="flex gap-2">
+          <input type="text" id="promoCodeInput" placeholder="Promo Code (OAK20, STEAL25, VIP30)" class="flex-1 rounded-xl bg-obsidian border border-gold/30 px-3 py-2 text-xs text-ivory outline-none uppercase" />
+          <button type="button" onclick="applyBagPromoCode()" class="px-3.5 py-2 rounded-xl bg-mahogany border border-gold/35 text-xs text-goldBright font-semibold hover:border-gold cursor-pointer">
+            Apply
+          </button>
+        </div>
+        <p id="promoStatusMsg" class="text-[11px] text-emerald-300"></p>
+        <div class="flex justify-between text-xs text-sand"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div id="cartDiscountRow" class="hidden justify-between text-xs text-emerald-300"><span>Privilege Discount</span><span id="cartDiscount">-$0.00</span></div>
+        <div class="flex justify-between text-xs text-sand"><span>NYC Tax (8.875%)</span><span id="cartTax">$0.00</span></div>
+        <div class="flex justify-between font-serif text-2xl font-bold text-goldBright"><span>Total</span><span id="cartTotal">$0.00</span></div>
+        <button type="button" onclick="submitBagAsTrackedOrder()" class="btn-gold w-full py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+          Place Order &amp; Track Live
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- AURELIA EMPATHETIC FEMALE VOICE & CHAT CONCIERGE (EN / HI / HINGLISH) -->
+  <!-- Positioned cleanly above any host-level corner overlay                -->
+  <!-- ===================================================================== -->
+  <div id="aureliaWidgetRoot" class="fixed bottom-20 right-4 sm:right-6 z-50 flex flex-col items-end">
+    <!-- Chat Drawer -->
+    <div
+      id="aureliaChatDrawer"
+      class="hidden w-[345px] sm:w-[400px] max-w-[92vw] max-h-[72vh] rounded-3xl bg-espresso/98 border border-gold/45 shadow-[0_28px_80px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col mb-3"
+    >
+      <!-- Header with Language Switcher & Voice Toggle -->
+      <div class="p-4 bg-gradient-to-r from-burgundy via-mahogany to-espresso border-b border-gold/30 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-goldBright to-ember text-obsidian font-serif font-bold text-base flex items-center justify-center shadow">
+            A
+          </div>
+          <div>
+            <div class="font-serif text-lg font-bold text-ivory leading-tight">Aurelia • Maître D’</div>
+            <div class="text-[10px] text-goldBright">Warm Female Voice • EN / हिंदी / Hinglish</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <select id="aureliaLangSelect" onchange="changeAureliaLang(this.value)" aria-label="Voice Language" class="rounded-lg bg-obsidian/90 border border-gold/35 px-2 py-1 text-[11px] text-goldBright outline-none">
+            <option value="en-US">English</option>
+            <option value="hi-IN">हिंदी</option>
+            <option value="hinglish">Hinglish</option>
+          </select>
+          <button type="button" id="aureliaVoiceToggle" onclick="toggleAureliaVoice()" class="px-2 py-1 rounded-lg bg-obsidian/90 border border-gold/35 text-[11px] text-ivory cursor-pointer">
+            🔊 On
+          </button>
+          <button type="button" onclick="toggleAureliaChat(false)" aria-label="Close Aurelia Chat" class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-gold/30 text-ivory hover:text-gold text-xs font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Feed -->
+      <div id="aureliaMessages" class="p-4 space-y-3 max-h-[300px] overflow-y-auto text-xs sm:text-sm leading-relaxed"></div>
+
+      <!-- Mood & Empathetic Conversation Chips -->
+      <div class="px-3.5 py-2 bg-obsidian/70 border-t border-gold/15 flex gap-1.5 overflow-x-auto text-[11px]">
+        <button type="button" onclick="sendAureliaPrompt('I am in a romantic date mood, suggest something special')" class="px-2.5 py-1 rounded-full bg-mahogany border border-gold/30 text-goldBright whitespace-nowrap cursor-pointer">🕯️ Romantic Mood</button>
+        <button type="button" onclick="sendAureliaPrompt('Mujhe kuch comforting aur warm suggest karo')" class="px-2.5 py-1 rounded-full bg-mahogany border border-gold/30 text-goldBright whitespace-nowrap cursor-pointer">🍲 Comfort Mood (Hinglish)</button>
+        <button type="button" onclick="sendAureliaPrompt('I feel celebratory tonight!')" class="px-2.5 py-1 rounded-full bg-mahogany border border-gold/30 text-goldBright whitespace-nowrap cursor-pointer">🥂 Celebratory</button>
+        <button type="button" onclick="sendAureliaPrompt('Prepare a candlelit table for 2 with wine')" class="px-2.5 py-1 rounded-full bg-mahogany border border-gold/30 text-goldBright whitespace-nowrap cursor-pointer">✨ Build Table</button>
+      </div>
+
+      <!-- Input & Microphone -->
+      <form onsubmit="handleAureliaSubmit(event)" class="p-3 bg-obsidian border-t border-gold/25 flex items-center gap-2">
+        <button type="button" id="aureliaMicBtn" onclick="startAureliaVoiceRecognition()" title="Speak in English, Hindi or Hinglish" class="w-10 h-10 rounded-xl bg-burgundy border border-gold/35 text-ivory flex items-center justify-center shrink-0 hover:bg-burgundy/80 cursor-pointer">
+          🎙️
+        </button>
+        <input type="text" id="aureliaInput" placeholder="Tell Aurelia your mood, craving, or request..." class="flex-1 rounded-xl bg-mahogany/70 border border-gold/25 px-3 py-2.5 text-xs text-ivory outline-none" />
+        <button type="submit" class="btn-gold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider shrink-0 cursor-pointer">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Aurelia Pill Button -->
+    <button
+      type="button"
+      onclick="toggleAureliaChat()"
+      class="btn-gold px-5 py-3.5 rounded-full flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-wider shadow-[0_14px_34px_rgba(243,201,99,0.5)] cursor-pointer"
+    >
+      <span class="text-base">✨</span>
+      <span>Ask Aurelia</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE INTERACTIVE APPLICATION SCRIPT                               -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. STATE & DATA CATALOG
+    // -----------------------------------------------------------------------
+    const appState = {
+      pairingMode: 'tasting',
+      tastingGuests: 2,
+      activeCourseIdx: 0,
+      menuCategory: 'all',
+      packageFilter: 'all',
+      voucherAmount: 250,
+      flavorSeal: 'Truffle & Gold',
+      vipUser: null,
+      cart: [],
+      discountRate: 0,
+      appliedPromo: '',
+      calendarYear: new Date().getFullYear(),
+      calendarMonth: new Date().getMonth(),
+      selectedCalDateStr: '',
+      tracker: {
+        id: 'AO-8492',
+        title: 'Order #AO-8492 • Hearth Feast & Ribeye',
+        stageIdx: 1,
+        stages: ['Order Received', 'White Oak Hearth', 'Plating & Truffle Glaze', 'Ready at Table / Curbside']
+      },
+      tableBuilder: {
+        shape: 'round',
+        chairs: 4,
+        placed: [
+          { uid: 'p1', type: 'candle', label: 'Beeswax Taper Candle', price: 12, x: 46, y: 44 },
+          { uid: 'p2', type: 'wine', label: 'Napa Cabernet Glass', price: 28, x: 60, y: 54 }
+        ]
+      },
+      aurelia: {
+        open: false,
+        voiceEnabled: true,
+        lang: 'en-US'
+      }
+    };
+
+    const tastingCourses = [
+      {
+        num: '01',
+        name: 'Ember-Roasted Hokkaido Scallop',
+        temp: '118°F • Warm Shell',
+        desc: 'Caramelized over white oak coals with cultured brown butter, sea buckthorn glaze, and crispy salsify ribbons.',
+        pairing: { tasting: 'Mineral Spring Infusion', sommelier: '2021 Domaine Leflaive Puligny-Montrachet', botanical: 'Smoked Yuzu & White Tea Tonic' },
+        img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        num: '02',
+        name: 'Charred Maitake & Black Truffle Tartlet',
+        temp: '126°F • Crisp Pastry',
+        desc: 'Foraged Hudson Valley maitake, shaved Périgord black truffle, aged Comté custard, and thyme ash.',
+        pairing: { tasting: 'Roasted Chestnut Broth', sommelier: '2018 Opus One Proprietary Red, Napa', botanical: 'Black Truffle & Fig Shrub' },
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        num: '03',
+        name: 'Cedar-Planked Atlantic Halibut',
+        temp: '132°F • Silky Flake',
+        desc: 'Slow-kissed by aromatic red cedar with saffron mussel velouté, charred leeks, and preserved Meyer lemon.',
+        pairing: { tasting: 'Chamomile Sea-Salt Elixir', sommelier: '2020 Kistler Sonoma Coast Chardonnay', botanical: 'Saffron & Bergamot Nectar' },
+        img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        num: '04',
+        name: '45-Day Dry-Aged A5 & Prime Ribeye',
+        temp: '135°F • Medium-Rare Hearth',
+        desc: 'Seared at 950°F over Pennsylvania white oak, bone marrow bordelaise, smoked pomme purée, and charred Cipollini.',
+        pairing: { tasting: 'Hibiscus & Peppercorn Jus', sommelier: '2016 Harlan Estate, Oakville', botanical: 'Charred Oak & Blackcurrant Reduction' },
+        img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        num: '05',
+        name: 'Ember-Seared Duck Crown & Black Cherry',
+        temp: '134°F • Rosé Hearth',
+        desc: 'Crisp lacquered duck breast glazed with tart Montmorency cherry, smoked parsnip silk, and toasted coriander.',
+        pairing: { tasting: 'Spiced Damson Plum Tonic', sommelier: '2017 Domaine de la Romanée-Conti Cuvée Duvault-Blochet', botanical: 'Roasted Fig & Clove Infusion' },
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        num: '06',
+        name: 'Hudson Valley Cave-Aged Cheese & Honeycomb',
+        temp: '62°F • Cellar Course',
+        desc: 'Triple-crème bloomy rind, raw comb honey, toasted sourdough crisps, and black mission fig reduction.',
+        pairing: { tasting: 'Smoked Walnut Tisane', sommelier: '2014 Château Rieussec, Sauternes', botanical: 'Spiced Pear & Ginger Shrub' },
+        img: 'https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        num: '07',
+        name: 'Smoked Honey & Valrhona Dark Crémeux',
+        temp: '64°F • Velvet Finale',
+        desc: '72% single-origin dark chocolate, rooftop wildflower smoked honey, toasted hazelnut praline, and 24k gold leaf.',
+        pairing: { tasting: 'Single-Estate Espresso', sommelier: '1998 Château d’Yquem, Sauternes', botanical: 'Roasted Cacao & Vanilla Bean Cold Brew' },
+        img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const alaCarteMenu = [
+      { id: 'm1', cat: 'raw', name: 'East Coast Oysters & Ember Mignonette', price: 28, tag: 'Raw Bar • GF', provenance: 'Duxbury Bay, Massachusetts', pairing: '2019 Krug Grande Cuvée', desc: 'Half-dozen chilled oysters with charred shallot champagne mignonette and finger lime.', img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm2', cat: 'raw', name: 'Bluefin Toro Tartare & Ossetra Caviar', price: 44, tag: 'Signature', provenance: 'Montauk, NY & Sustainable Caspian', pairing: '2020 Chablis Grand Cru', desc: 'Hand-cut bluefin belly, smoked egg yolk emulsion, crispy brioche soldiers, and royal caviar.', img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm3', cat: 'raw', name: 'Heirloom Burrata & Wood-Roasted Figs', price: 26, tag: 'Vegetarian • GF', provenance: 'Hudson Valley Creamery, NY', pairing: '2021 Sancerre Rosé', desc: 'Hand-pulled pugliese burrata, black mission figs, aged balsamic, and crushed pistachio.', img: 'https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm4', cat: 'raw', name: 'Hearth-Blistered Octopus Carpaccio', price: 32, tag: 'GF', provenance: 'Spanish Galician Coast', pairing: '2022 Albariño Rías Baixas', desc: 'Charred tentacle ribbons, smoked paprika oil, pickled fennel, and saffron aioli.', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm13', cat: 'shellfish', name: 'Chilled Maine Lobster & Citrus Ceviche', price: 38, tag: 'Shellfish • GF', provenance: 'Bar Harbor, Maine', pairing: '2021 Pouilly-Fumé', desc: 'Sweet poached lobster medallions with blood orange, avocado mousse, and pink peppercorn.', img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm6', cat: 'shellfish', name: 'Wood-Fired Maine Lobster Thermidor', price: 76, tag: 'Shellfish Icon', provenance: 'Casco Bay, Maine', pairing: '2020 Meursault Premier Cru', desc: 'Split 2lb lobster roasted in cognac truffle cream, gruyère crust, and charred lemon.', img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm19', cat: 'shellfish', name: 'Ember-Roasted Jumbo Prawns & Garlic Butter', price: 48, tag: 'Shellfish • GF', provenance: 'Gulf Coast Wild Catch', pairing: '2022 Sancerre Blanc', desc: 'Charred over white oak with roasted garlic herb butter, chili thread, and grilled sourdough.', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm20', cat: 'shellfish', name: 'Hokkaido Scallop Crudo & Passionfruit', price: 39, tag: 'Shellfish • GF', provenance: 'Hokkaido & Hudson Valley', pairing: '2018 Dom Pérignon Brut', desc: 'Delicate seared scallops with passionfruit vinaigrette, crispy shallots, and micro cilantro.', img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm14', cat: 'wagyu', name: 'Charred Wagyu Beef Carpaccio', price: 36, tag: 'Wagyu Starter', provenance: 'Snake River Farms, Idaho', pairing: '2019 Brunello di Montalcino', desc: 'Paper-thin seared Wagyu, shaved Parmigiano-Reggiano, arugula, and black truffle oil.', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm5', cat: 'wagyu', name: '45-Day Dry-Aged Prime Ribeye (16oz)', price: 88, tag: 'Dry-Aged • GF', provenance: 'Creekstone Farms, Kansas', pairing: '2018 Caymus Special Selection', desc: 'Finished over 950°F white oak coals with roasted bone marrow butter and sea salt.', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm15', cat: 'wagyu', name: '32oz White Oak Tomahawk Ribeye for Two', price: 168, tag: 'Wagyu Reserve • GF', provenance: 'Mishima Reserve, USA', pairing: '2017 Shafer Hillside Select Cabernet', desc: 'Dramatic bone-in ribeye carved tableside with rosemary ember oil and roasted garlic.', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm21', cat: 'wagyu', name: 'A5 Miyazaki Striploin & Black Garlic Jus', price: 112, tag: 'A5 Wagyu • GF', provenance: 'Miyazaki Prefecture, Japan', pairing: '2016 Margaux Premier Grand Cru', desc: 'Intensely marbled A5 striploin kissed by white oak smoke with fermented black garlic glaze.', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm7', cat: 'hearth', name: 'Oak-Smoked Rohan Duck Breast', price: 54, tag: 'Hearth • GF', provenance: 'Catskill Mountains, NY', pairing: '2019 Domaine Serene Pinot Noir', desc: 'Crisp honey-lavender skin, blackberry jus, parsnip silk, and charred baby turnips.', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm8', cat: 'hearth', name: 'Black Truffle & Wild Mushroom Risotto', price: 46, tag: 'Vegetarian • GF', provenance: 'Acquerello Carnaroli & Périgord', pairing: '2017 Barolo Riserva', desc: 'Aged 7-year Carnaroli rice folded with roasted chanterelles, mascarpone, and shaved truffle.', img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm9', cat: 'hearth', name: 'Cedar-Roasted Wild King Salmon', price: 52, tag: 'Hearth • GF', provenance: 'Copper River, Alaska', pairing: '2021 Willamette Valley Pinot Gris', desc: 'Crisp skin salmon over embered broccolini, miso beurre blanc, and crispy capers.', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm16', cat: 'hearth', name: 'Ember-Charred Rack of Colorado Lamb', price: 64, tag: 'Hearth • GF', provenance: 'Western Slope, Colorado', pairing: '2018 Côte-Rôtie Guigal', desc: 'Herb-crusted lamb chops over white oak coals with pistachio gremolata and smoked eggplant.', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm17', cat: 'hearth', name: 'Wood-Oven Heirloom Squash & Sage Agnolotti', price: 42, tag: 'Vegetarian', provenance: 'Upstate NY Harvest', pairing: '2020 Gaja Barbaresco', desc: 'Hand-folded pasta pillows in brown butter, crispy sage leaves, and aged pecorino.', img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm22', cat: 'sides', name: 'Smoked Truffle Pomme Purée', price: 19, tag: 'Ember Side • GF', provenance: 'Yukon Gold & Black Truffle', pairing: 'Pairs with Dry-Aged Cuts', desc: 'Silky whipped Yukon potatoes infused with white oak smoke and shaved black truffle.', img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm23', cat: 'sides', name: 'Charred Broccolini & Chili Crisp', price: 18, tag: 'Ember Side • V', provenance: 'Lancaster County Farms', pairing: 'Bright Acidic Contrast', desc: 'Blistered over live coals with toasted sesame, Meyer lemon, and house ember chili oil.', img: 'https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm24', cat: 'sides', name: 'Roasted Bone Marrow & Herb Gremolata', price: 25, tag: 'Hearth Side • GF', provenance: 'Heritage Pasture Beef', pairing: 'Pairs with Cabernet', desc: 'Split canoe bones roasted over embers with parsley-caper gremolata and sea salt.', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm25', cat: 'cellar', name: 'Smoked Oak Old Fashioned Reserve', price: 24, tag: 'Cellar Cocktail', provenance: 'Small-Batch Kentucky Rye', pairing: 'Charred Orange & Maple', desc: 'Stirred over crystal ice and smoked under a white oak cloche with demerara bitters.', img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm26', cat: 'cellar', name: 'Napa Valley Cabernet Sauvignon Glass', price: 28, tag: 'Cellar Pour', provenance: 'Oakville, Napa Valley', pairing: 'Prime Steaks & Duck', desc: 'Rich cassis, cedar spice, and velvety tannins poured at cellar temperature.', img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm27', cat: 'cellar', name: 'Botanical Yuzu & Smoked Rosemary Spritz', price: 17, tag: 'Zero-Proof', provenance: 'House Craft Elixir', pairing: 'Refreshing & Crisp', desc: 'Japanese yuzu citrus, charred rosemary, botanical tonic, and sparkling spring water.', img: 'https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm10', cat: 'dessert', name: '24K Gold Valrhona Lava Soufflé', price: 24, tag: 'Signature', provenance: 'Tain-l’Hermitage Dark Cacao', pairing: '10-Year Tawny Port', desc: 'Molten Guanaja 70% dark chocolate center with Tahitian vanilla bean gelato.', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm11', cat: 'dessert', name: 'Smoked Madagascar Vanilla Mille-Feuille', price: 21, tag: 'Vegetarian', provenance: 'Normandy Cultured Butter', pairing: '2015 Tokaji Aszú', desc: 'Caramelized puff pastry layers, bourbon vanilla diplomat cream, and gold-dusted berries.', img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm12', cat: 'dessert', name: 'Artisanal Hudson Valley Cheese Flight', price: 29, tag: 'Cellar Pair', provenance: '5 NY & Vermont Creameries', pairing: '1999 Vintage Madeira', desc: 'Five cave-aged cheeses with honeycomb, walnut bread, and spiced fig compote.', img: 'https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=700&q=80' },
+      { id: 'm18', cat: 'dessert', name: 'Roasted Peach & Cardamom Crème Brûlée', price: 20, tag: 'GF', provenance: 'Stone Fruit Orchard', pairing: 'Late Harvest Riesling', desc: 'Caramelized sugar crust over cardamom-infused custard with charred stone fruit.', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80' }
+    ];
+
+    const packagesCatalog = [
+      { id: 'pkg1', cat: 'couple', badge: 'Exclusive Couple Package', name: 'Velvet Rose & Candlelight Escape for Two', price: 265, orig: 340, img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80', desc: 'Private rose-petal alcove table, 2 Prime Ribeyes or Halibut, bottle of Rosé Champagne, and 24K Gold Soufflé.' },
+      { id: 'pkg2', cat: 'couple', badge: 'Romantic Anniversary', name: 'Moonlit Sommelier Couple Ritual', price: 390, orig: 480, img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80', desc: '5-course tasting for two with sommelier wine flight, engraved keepsake menu, and bespoke dessert.' },
+      { id: 'pkg7', cat: 'couple', badge: 'Candlelight Date Night', name: 'Golden Hour Terrace & Wine Duo', price: 210, orig: 275, img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80', desc: 'Toro tartare, burrata starter, two hearth mains, and two signature cellar glasses.' },
+      { id: 'pkg3', cat: 'event', badge: 'Event Combo • 6–10 Guests', name: 'Grand SoHo Celebration Table', price: 690, orig: 880, img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80', desc: 'Tomahawk Ribeye platter, Maine Lobster Thermidor, 3 artisanal sides, 2 sommelier bottles, and celebration cake.' },
+      { id: 'pkg4', cat: 'event', badge: 'Executive & Milestone', name: 'Private Cellar Vault Gala Feast', price: 1150, orig: 1450, img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80', desc: 'Dedicated sommelier, seafood tower, dry-aged steak progression, and custom floral centerpiece for up to 12.' },
+      { id: 'pkg5', cat: 'holiday', badge: 'Holiday & Weekend Treat', name: 'Golden Weekend Hearth Brunch & Bubbles', price: 145, orig: 195, img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80', desc: 'Lobster Benedict, truffle brioche, smoked salmon board, and bottomless Brut Champagne for two.' },
+      { id: 'pkg8', cat: 'holiday', badge: 'Festive Season Special', name: 'Winter Hearth & Truffle Holiday Box', price: 310, orig: 395, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80', desc: 'Whole smoked duck or ribeye roast, truffle risotto, cheese flight, and holiday dessert assortment.' },
+      { id: 'pkg6', cat: 'steal', badge: '🔥 Steal Deal • Save 38%', name: 'Twilight Hearth Steal (5:00–6:30 PM)', price: 79, orig: 128, img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80', desc: 'Oak-smoked duck breast or risotto, heirloom burrata starter, and craft smoked old-fashioned.' },
+      { id: 'pkg9', cat: 'steal', badge: '🔥 Steal Deal • Save 35%', name: 'Chef’s Midday Tasting Steal for Two', price: 118, orig: 182, img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80', desc: 'Four seasonal courses for two guests with zero-proof botanical pairings at a special flash price.' }
+    ];
+
+    const guestReviews = [
+      { author: 'Elena Vance • Manhattan', rating: '5.0 ★', badge: 'Verified Tasting Guest', text: 'Designing our own candlelit table before arriving made our anniversary unforgettable. The 45-day ribeye and Aurelia voice concierge felt straight out of the future.' },
+      { author: 'Rohan Malhotra • SoHo', rating: '5.0 ★', badge: 'VIP Passport Member', text: 'Spoke to Aurelia in Hinglish and she recommended the Velvet Rose Couple Package—spot on! Warmest hospitality in New York.' },
+      { author: 'Claire & Julian Mercer • Brooklyn', rating: '4.9 ★', badge: 'Weekend Gala Guest', text: 'The luminous atmosphere, live meal tracker, and smoked honey crémeux set a whole new benchmark for fine dining.' }
+    ];
+
+    const favoriteMealsData = [
+      { name: '45-Day Dry-Aged Prime Ribeye', note: 'Medium-Rare • Extra Oak Smoke', price: 88 },
+      { name: 'Wood-Fired Maine Lobster Thermidor', note: 'Extra Truffle Glaze', price: 76 }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. INITIALIZATION, CURTAIN & GSAP SCROLL CHOREOGRAPHY
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Open Velvet Curtain
+      setTimeout(() => {
+        document.getElementById('curtainCrest').classList.add('hidden-crest');
+        document.getElementById('curtainOverlay').classList.add('opened');
+      }, 450);
+
+      // Default Quick Dates
+      setQuickResDate('tonight');
+      const todayIso = new Date().toISOString().split('T')[0];
+      const tableDateEl = document.getElementById('tablePurchaseDate');
+      if (tableDateEl) tableDateEl.value = todayIso;
+      renderTablePalette();
+      renderTableVisuals();
+      renderTastingList();
+      renderTastingSpotlight();
+      renderAlaCarte();
+      renderPackages();
+      renderBookingCalendar();
+      renderReviews();
+      renderOrderTracker();
+      renderFavoriteMeals();
+      updateCartUI();
+
+      // Warm Human Greeting in Aurelia Chat
+      addAureliaBubble(
+        'bot',
+        'Good evening, welcome to Aurelia & Oak — crafted by Priyabrata Biswal. ✨ I’m Aurelia, your personal Maître D’. Tell me what kind of mood or craving you’re in tonight, or ask me in English, हिंदी, or Hinglish to arrange your table.'
+      );
+
+      // Rising Embers Particle Loop
+      initEmberParticles();
+
+      // GSAP Scroll Animations
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.hero-stagger', {
+          y: 28,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power3.out',
+          delay: 0.45
+        });
+
+        gsap.to('#heroBgImage', {
+          yPercent: 16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+
+        document.querySelectorAll('.reveal-section').forEach((sec) => {
+          gsap.from(sec, {
+            y: 36,
+            opacity: 0,
+            duration: 0.85,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 84%',
+              once: true
+            }
+          });
+        });
+
+        document.querySelectorAll('.parallax-prop').forEach((prop) => {
+          const speed = parseFloat(prop.dataset.speed || '0.3');
+          gsap.to(prop, {
+            y: () => window.innerHeight * speed * 0.45,
+            rotation: speed * 45,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.body,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 1
+            }
+          });
+        });
+      }
+    });
+
+    // Pointer Spotlight & Scroll Progress Bar
+    window.addEventListener('pointermove', (e) => {
+      document.documentElement.style.setProperty('--pointer-x', e.clientX + 'px');
+      document.documentElement.style.setProperty('--pointer-y', e.clientY + 'px');
+    });
+
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
+    // Rising Golden Embers Particle Canvas
+    function initEmberParticles() {
+      const canvas = document.getElementById('emberCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = canvas.offsetWidth);
+      let h = (canvas.height = canvas.offsetHeight);
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      });
+
+      const embers = Array.from({ length: 38 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.2 + Math.random() * 2.4,
+        vy: 0.35 + Math.random() * 0.75,
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: 0.35 + Math.random() * 0.6
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        embers.forEach((p) => {
+          p.y -= p.vy;
+          p.x += p.vx;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 201, 99, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Hero 3D Showcase Tilt
+    function tiltHeroPlate(e) {
+      const stage = document.getElementById('heroPlateStage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -14;
+      const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+      stage.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+    function resetHeroPlate() {
+      const stage = document.getElementById('heroPlateStage');
+      if (!stage) return;
+      stage.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    }
+    window.tiltHeroPlate = tiltHeroPlate;
+    window.resetHeroPlate = resetHeroPlate;
+
+    // -----------------------------------------------------------------------
+    // 3. TOP MENU DROPDOWN, LIVE NOTIFICATIONS & QUICK DATE CUSTOMIZER
+    // -----------------------------------------------------------------------
+    function toggleTopMenu(e) {
+      e.stopPropagation();
+      document.getElementById('topMenuPanel').classList.toggle('open');
+    }
+    function closeTopMenu() {
+      document.getElementById('topMenuPanel').classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('topMenuDropdownWrap').contains(e.target)) {
+        closeTopMenu();
+      }
+    });
+
+    function triggerLiveBanner(msg) {
+      const bar = document.getElementById('liveNotificationBar');
+      document.getElementById('liveNotificationText').textContent = msg;
+      bar.classList.remove('hidden');
+    }
+    function hideLiveBanner() {
+      document.getElementById('liveNotificationBar').classList.add('hidden');
+    }
+
+    function setQuickResDate(preset) {
+      const d = new Date();
+      if (preset === 'tomorrow') d.setDate(d.getDate() + 1);
+      if (preset === 'friday') d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7));
+      if (preset === 'weekend') d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
+      const iso = d.toISOString().split('T')[0];
+      const heroDate = document.getElementById('heroQuickDate');
+      const modalDate = document.getElementById('resModalDate');
+      if (heroDate) heroDate.value = iso;
+      if (modalDate) modalDate.value = iso;
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. REALISTIC 3D DRAG & BUILD YOUR OWN TABLE STUDIO (ALL 12 MENU ITEMS)
+    // -----------------------------------------------------------------------
+    const tablePaletteItems = [
+      { type: 'candle', label: 'Beeswax Taper Candle', price: 12, badge: '3D Flame' },
+      { type: 'wine', label: 'Napa Cabernet Glass', price: 28, badge: '3D Crystal' },
+      { type: 'champagne', label: 'Vintage Champagne Flute', price: 34, badge: '3D Bubbles' },
+      { type: 'roses', label: 'Velvet Rose Centerpiece', price: 24, badge: '3D Floral' },
+      ...alaCarteMenu.map((dish) => ({
+        type: 'dish',
+        label: dish.name,
+        price: dish.price,
+        img: dish.img,
+        badge: '3D Plate'
+      }))
+    ];
+
+    function renderTablePalette() {
+      const container = document.getElementById('draggablePalette');
+      container.innerHTML = tablePaletteItems
+        .map((item, idx) => {
+          const thumb = item.img
+            ? `<img src="${item.img}" alt="${item.label}" class="w-8 h-8 rounded-full object-cover border border-gold/60 shrink-0" />`
+            : `<span class="w-8 h-8 rounded-full bg-mahogany border border-gold/40 flex items-center justify-center text-sm shrink-0">${
+                item.type === 'candle' ? '🕯️' : item.type === 'wine' ? '🍷' : item.type === 'champagne' ? '🥂' : '🌹'
+              }</span>`;
+          return `
+            <div
+              draggable="true"
+              ondragstart="handlePaletteDragStart(event, ${idx})"
+              onclick="addTableProp(${idx})"
+              class="p-2.5 rounded-xl bg-obsidian/90 border border-gold/25 hover:border-gold flex items-center gap-2.5 cursor-grab active:cursor-grabbing transition"
+            >
+              ${thumb}
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-semibold text-ivory truncate">${item.label}</div>
+                <div class="text-[10px] text-gold">$${item.price} • ${item.badge}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    let draggedPaletteIdx = null;
+    let draggedPlacedUid = null;
+
+    function handlePaletteDragStart(e, idx) {
+      draggedPaletteIdx = idx;
+      draggedPlacedUid = null;
+      e.dataTransfer.setData('text/plain', 'palette:' + idx);
+    }
+
+    function handlePlacedDragStart(e, uid) {
+      draggedPlacedUid = uid;
+      draggedPaletteIdx = null;
+      e.dataTransfer.setData('text/plain', 'placed:' + uid);
+    }
+
+    function handleTableDrop(e) {
+      e.preventDefault();
+      const zone = document.getElementById('tableCanvasDropzone');
+      const rect = zone.getBoundingClientRect();
+      const rawX = ((e.clientX - rect.left) / rect.width) * 100;
+      const rawY = ((e.clientY - rect.top) / rect.height) * 100;
+
+      // If dragging a placed item outside the tabletop bounds, remove it cleanly
+      if (draggedPlacedUid !== null && (rawX < 8 || rawX > 92 || rawY < 10 || rawY > 92)) {
+        removeTableProp(draggedPlacedUid);
+        draggedPlacedUid = null;
+        return;
+      }
+
+      const xPct = Math.min(82, Math.max(18, rawX));
+      const yPct = Math.min(82, Math.max(22, rawY));
+
+      if (draggedPaletteIdx !== null) {
+        const item = tablePaletteItems[draggedPaletteIdx];
+        appState.tableBuilder.placed.push({
+          uid: 'prop-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          ...item,
+          x: xPct,
+          y: yPct
+        });
+        draggedPaletteIdx = null;
+        renderTableVisuals();
+      } else if (draggedPlacedUid !== null) {
+        const target = appState.tableBuilder.placed.find((p) => p.uid === draggedPlacedUid);
+        if (target) {
+          target.x = xPct;
+          target.y = yPct;
+        }
+        draggedPlacedUid = null;
+        renderTableVisuals();
+      }
+    }
+
+    function addTableProp(idx) {
+      const item = tablePaletteItems[idx];
+      const angle = appState.tableBuilder.placed.length * 1.15;
+      const x = 50 + Math.cos(angle) * 13;
+      const y = 52 + Math.sin(angle) * 13;
+      appState.tableBuilder.placed.push({
+        uid: 'prop-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        ...item,
+        x,
+        y
+      });
+      renderTableVisuals();
+    }
+
+    function removeTableProp(uid) {
+      appState.tableBuilder.placed = appState.tableBuilder.placed.filter((p) => p.uid !== uid);
+      renderTableVisuals();
+    }
+
+    function resetTableBuilder() {
+      appState.tableBuilder.placed = [];
+      renderTableVisuals();
+    }
+
+    function setTableShape(shape) {
+      appState.tableBuilder.shape = shape;
+      document.querySelectorAll('.table-shape-btn').forEach((btn) => {
+        const active = btn.dataset.shape === shape;
+        btn.className = active
+          ? 'table-shape-btn px-3 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs cursor-pointer'
+          : 'table-shape-btn px-3 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer';
+      });
+      renderTableVisuals();
+    }
+
+    function updateChairCount(val, isAbsolute = false) {
+      const next = isAbsolute ? parseInt(val, 10) : appState.tableBuilder.chairs + val;
+      appState.tableBuilder.chairs = Math.min(12, Math.max(1, next));
+      document.getElementById('chairSlider').value = appState.tableBuilder.chairs;
+      document.getElementById('chairCountBadge').textContent = `${appState.tableBuilder.chairs} Chair${appState.tableBuilder.chairs > 1 ? 's' : ''}`;
+      renderTableVisuals();
+    }
+
+    function renderTableVisuals() {
+      const { shape, chairs, placed } = appState.tableBuilder;
+      const surface = document.getElementById('tableSurfaceGraphic');
+      const chairsLayer = document.getElementById('chairsLayer');
+      const propsLayer = document.getElementById('placedPropsLayer');
+
+      // Table Shape Styling
+      if (shape === 'round') {
+        surface.className = 'relative w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-[#5C3D28] via-[#3E2718] to-[#24160D] border-4 border-gold/55 shadow-[0_25px_70px_rgba(0,0,0,0.9),inset_0_0_40px_rgba(243,201,99,0.2)] flex items-center justify-center transition-all duration-500';
+      } else if (shape === 'royal') {
+        surface.className = 'relative w-72 h-48 sm:w-[440px] sm:h-60 rounded-3xl bg-gradient-to-br from-[#613E26] via-[#3B2314] to-[#21130A] border-4 border-gold/60 shadow-[0_25px_70px_rgba(0,0,0,0.9),inset_0_0_40px_rgba(243,201,99,0.22)] flex items-center justify-center transition-all duration-500';
+      } else if (shape === 'booth') {
+        surface.className = 'relative w-72 h-56 sm:w-[400px] sm:h-64 rounded-[2.5rem] bg-gradient-to-br from-[#6D2432] via-[#3B1820] to-[#1F0E12] border-4 border-gold/55 shadow-[0_25px_70px_rgba(0,0,0,0.9),inset_0_0_40px_rgba(243,201,99,0.22)] flex items-center justify-center transition-all duration-500';
+      } else {
+        surface.className = 'relative w-72 h-52 sm:w-[430px] sm:h-56 rounded-2xl bg-gradient-to-br from-[#EAE3D9] via-[#CFC3B4] to-[#9E9182] border-4 border-gold shadow-[0_25px_70px_rgba(0,0,0,0.9)] flex items-center justify-center transition-all duration-500';
+      }
+
+      // Render Chairs Orbiting the Table
+      let chairsHtml = '';
+      for (let i = 0; i < chairs; i++) {
+        const angle = (i / chairs) * Math.PI * 2 - Math.PI / 2;
+        const rx = shape === 'round' ? 35 : 41;
+        const ry = shape === 'round' ? 35 : 32;
+        const cx = 50 + Math.cos(angle) * rx;
+        const cy = 52 + Math.sin(angle) * ry;
+        const rot = (angle * 180) / Math.PI + 90;
+        chairsHtml += `
+          <div
+            style="left:${cx}%; top:${cy}%; transform: translate(-50%, -50%) rotate(${rot}deg);"
+            class="absolute w-11 h-11 rounded-t-2xl rounded-b-lg bg-gradient-to-b from-burgundy to-[#4A131D] border-2 border-gold/50 shadow-lg flex items-center justify-center text-[9px] text-goldBright font-bold"
+          >
+            ${i + 1}
+          </div>
+        `;
+      }
+      chairsLayer.innerHTML = chairsHtml;
+
+      // Render Realistic 3D Placed Tabletop Objects
+      propsLayer.innerHTML = placed
+        .map((item) => {
+          let innerVisual = '';
+          if (item.type === 'candle') {
+            innerVisual = `
+              <div class="relative w-12 h-14 flex flex-col items-center justify-end prop-3d-glass">
+                <div class="absolute -top-5 w-16 h-16 rounded-full bg-amber-400/35 blur-md pointer-events-none"></div>
+                <div class="w-3 h-5 rounded-full bg-gradient-to-t from-amber-500 via-yellow-200 to-white realistic-flame"></div>
+                <div class="w-3.5 h-8 rounded-t-sm bg-gradient-to-r from-[#E6D5B8] via-[#FFFDF9] to-[#C8B28E] border border-amber-200/60 shadow-inner"></div>
+                <div class="w-7 h-2 rounded-full bg-gradient-to-r from-amber-700 via-gold to-amber-800 shadow"></div>
+              </div>
+            `;
+          } else if (item.type === 'wine') {
+            innerVisual = `
+              <div class="relative w-12 h-14 flex flex-col items-center justify-center prop-3d-glass">
+                <div class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/55 overflow-hidden flex items-end shadow-lg">
+                  <div class="w-full h-2/3 bg-gradient-to-t from-[#4A0816] via-[#8C1D32] to-[#B8324A] opacity-95"></div>
+                </div>
+                <div class="w-1 h-4 bg-white/50"></div>
+                <div class="w-6 h-1.5 rounded-full bg-white/45"></div>
+              </div>
+            `;
+          } else if (item.type === 'champagne') {
+            innerVisual = `
+              <div class="relative w-11 h-14 flex flex-col items-center justify-center prop-3d-glass">
+                <div class="w-6 h-9 rounded-b-full bg-white/20 backdrop-blur-sm border border-white/60 overflow-hidden flex items-end relative">
+                  <div class="w-full h-4/5 bg-gradient-to-t from-amber-400/80 via-yellow-200/75 to-amber-100/60"></div>
+                  <span class="champagne-bubble absolute bottom-1 left-2 w-1 h-1 rounded-full bg-white"></span>
+                </div>
+                <div class="w-1 h-4 bg-white/50"></div>
+                <div class="w-6 h-1.5 rounded-full bg-white/45"></div>
+              </div>
+            `;
+          } else if (item.type === 'roses') {
+            innerVisual = `
+              <div class="w-14 h-14 rounded-full bg-gradient-to-br from-rose-700 via-burgundy to-emerald-950 border-2 border-gold/60 shadow-2xl flex items-center justify-center text-2xl prop-3d-plate">
+                🌹
+              </div>
+            `;
+          } else {
+            innerVisual = `
+              <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-ivory via-[#EFE6D8] to-[#D8C8B2] p-1.5 border-2 border-gold/80 prop-3d-plate">
+                <img src="${item.img}" alt="${item.label}" class="w-full h-full rounded-full object-cover pointer-events-none" />
+              </div>
+            `;
+          }
+
+          return `
+            <div
+              draggable="true"
+              ondragstart="handlePlacedDragStart(event, '${item.uid}')"
+              title="${item.label} ($${item.price}) — Drag to move, drag outside to remove, or click ✕"
+              style="left:${item.x}%; top:${item.y}%; transform: translate(-50%, -50%);"
+              class="group absolute z-20 cursor-grab active:cursor-grabbing flex flex-col items-center"
+            >
+              <button
+                type="button"
+                onclick="event.stopPropagation(); removeTableProp('${item.uid}')"
+                aria-label="Remove ${item.label}"
+                class="w-5 h-5 rounded-full bg-burgundy border border-gold text-ivory text-[10px] font-bold flex items-center justify-center shadow-md hover:bg-ember transition mb-0.5 cursor-pointer"
+              >
+                ✕
+              </button>
+              ${innerVisual}
+              <span class="mt-1 px-2 py-0.5 rounded-full bg-obsidian/90 border border-gold/40 text-[9px] text-goldBright whitespace-nowrap opacity-0 group-hover:opacity-100 transition">
+                ${item.label} • $${item.price}
+              </span>
+            </div>
+          `;
+        })
+        .join('');
+
+      const propsTotal = placed.reduce((s, p) => s + p.price, 0);
+      const tableTotal = propsTotal + chairs * 15;
+      const shapeTitles = { round: 'Round Walnut', royal: 'Royal Long', booth: 'Hearth Booth', marble: 'Marble Bar' };
+      const summaryEl = document.getElementById('tableBuilderSummary');
+      if (summaryEl) summaryEl.textContent = `${shapeTitles[shape]} • ${chairs} Chair${chairs > 1 ? 's' : ''} • $${tableTotal}`;
+      const priceEl = document.getElementById('tableLivePriceDisplay');
+      if (priceEl) priceEl.textContent = `$${tableTotal.toFixed(2)}`;
+      const counterEl = document.getElementById('placedItemsCounter');
+      if (counterEl) counterEl.textContent = `${placed.length} object${placed.length === 1 ? '' : 's'} on table`;
+
+      // Render interactive list below canvas with individual remove buttons
+      const manageList = document.getElementById('placedItemsManageList');
+      if (manageList) {
+        if (!placed.length) {
+          manageList.innerHTML = `<span class="text-xs text-sand">No items placed yet—drag or tap candles, wine, or dishes from the left panel.</span>`;
+        } else {
+          manageList.innerHTML = placed
+            .map(
+              (p) => `
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mahogany border border-gold/30 text-xs text-ivory">
+                <span>${p.label} <strong>($${p.price})</strong></span>
+                <button type="button" onclick="removeTableProp('${p.uid}')" class="text-ember hover:text-ivory font-bold cursor-pointer">✕</button>
+              </span>
+            `
+            )
+            .join('');
+        }
+      }
+    }
+
+    function purchaseBuiltTableSlot() {
+      const { shape, chairs, placed } = appState.tableBuilder;
+      const propsTotal = placed.reduce((s, p) => s + p.price, 0);
+      const total = propsTotal + chairs * 15;
+      const slotDate = document.getElementById('tablePurchaseDate').value || 'Tonight';
+      const slotTime = document.getElementById('tablePurchaseTimeSlot').value;
+      const itemNames = placed.map((p) => p.label).join(', ') || 'Table Setting';
+      addCatalogItem('table-slot-' + Date.now(), `${shape.toUpperCase()} Table (${chairs} Chairs, ${itemNames}) • ${slotDate} @ ${slotTime}`, total);
+      openCartModal();
+      triggerLiveBanner(`Purchased ${shape.toUpperCase()} Table ($${total}) for ${slotDate} at ${slotTime}!`);
+    }
+
+    function placeCustomTableOrder() {
+      purchaseBuiltTableSlot();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. 7-COURSE TASTING, 12-DISH À LA CARTE & PACKAGES RENDERERS
+    // -----------------------------------------------------------------------
+    function renderTastingList() {
+      const list = document.getElementById('tastingCourseList');
+      if (!list) return;
+      list.innerHTML = tastingCourses
+        .map((c, idx) => {
+          const active = idx === appState.activeCourseIdx;
+          return `
+            <button
+              type="button"
+              onclick="selectTastingCourse(${idx})"
+              class="w-full text-left p-4 rounded-2xl border transition flex items-center justify-between gap-3 cursor-pointer ${
+                active ? 'bg-mahogany border-gold shadow-lg' : 'bg-espresso/80 border-gold/20 hover:border-gold/50'
+              }"
+            >
+              <div>
+                <span class="text-xs font-bold text-gold">COURSE ${c.num}</span>
+                <div class="font-serif text-xl font-bold text-ivory">${c.name}</div>
+              </div>
+              <span class="text-xs text-sand">${c.temp}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectTastingCourse(idx) {
+      appState.activeCourseIdx = idx;
+      renderTastingList();
+      renderTastingSpotlight();
+    }
+
+    function renderTastingSpotlight() {
+      const spot = document.getElementById('tastingCourseSpotlight');
+      if (!spot) return;
+      const c = tastingCourses[appState.activeCourseIdx];
+      const pairText = c.pairing[appState.pairingMode];
+      spot.innerHTML = `
+        <div class="space-y-5">
+          <div class="rounded-2xl overflow-hidden h-64 sm:h-72 relative">
+            <img src="${c.img}" alt="${c.name}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 border border-gold/40 text-xs text-goldBright font-bold">
+              Course ${c.num} • ${c.temp}
+            </span>
+          </div>
+          <div>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">${c.name}</h3>
+            <p class="text-sand text-sm sm:text-base mt-2 leading-relaxed">${c.desc}</p>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-gold/20 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-gold font-bold">Paired Pour</div>
+            <div class="text-sm font-semibold text-ivory">${pairText}</div>
+          </div>
+          <button type="button" onclick="addTastingToBag()" class="btn-gold px-5 py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+            Add Tasting Experience to Bag
+          </button>
+        </div>
+      `;
+    }
+
+    function setPairingMode(mode) {
+      appState.pairingMode = mode;
+      document.querySelectorAll('.pair-btn').forEach((btn) => {
+        const active = btn.dataset.pair === mode;
+        btn.className = active
+          ? 'pair-btn px-3.5 py-2 rounded-lg bg-gold text-obsidian font-bold text-xs cursor-pointer'
+          : 'pair-btn px-3.5 py-2 rounded-lg text-sand text-xs cursor-pointer';
+      });
+      updateTastingTotal();
+      renderTastingSpotlight();
+    }
+
+    function changeTastingGuests(delta) {
+      appState.tastingGuests = Math.min(12, Math.max(1, appState.tastingGuests + delta));
+      const countEl = document.getElementById('tastingGuestCount');
+      if (countEl) countEl.textContent = appState.tastingGuests;
+      updateTastingTotal();
+    }
+
+    function updateTastingTotal() {
+      const estEl = document.getElementById('tastingEstimatedTotal');
+      if (!estEl) return;
+      const base = 215 + (appState.pairingMode === 'sommelier' ? 135 : appState.pairingMode === 'botanical' ? 85 : 0);
+      estEl.textContent = '$' + (base * appState.tastingGuests).toLocaleString();
+    }
+
+    function addTastingToBag() {
+      const base = 215 + (appState.pairingMode === 'sommelier' ? 135 : appState.pairingMode === 'botanical' ? 85 : 0);
+      addCatalogItem('tasting-' + appState.pairingMode, `7-Course Tasting (${appState.tastingGuests} Guests • ${appState.pairingMode})`, base * appState.tastingGuests);
+      openCartModal();
+    }
+
+    function setMenuCategory(cat) {
+      appState.menuCategory = cat;
+      document.querySelectorAll('.menu-cat-btn').forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'menu-cat-btn px-4 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider cursor-pointer'
+          : 'menu-cat-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer';
+      });
+      renderAlaCarte();
+    }
+
+    function renderAlaCarte() {
+      const grid = document.getElementById('alaCarteGrid');
+      if (!grid) return;
+      const items = appState.menuCategory === 'all' ? alaCarteMenu : alaCarteMenu.filter((m) => m.cat === appState.menuCategory);
+      grid.innerHTML = items
+        .map(
+          (dish) => `
+          <article class="luminous-card overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="relative h-48 overflow-hidden cursor-pointer" onclick="openDishModal('${dish.id}')">
+                <img src="${dish.img}" alt="${dish.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 border border-gold/35 text-[10px] text-goldBright font-bold">${dish.tag}</span>
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-serif text-xl font-bold text-ivory leading-snug">${dish.name}</h3>
+                  <span class="font-serif text-xl font-bold text-goldBright">$${dish.price}</span>
+                </div>
+                <p class="text-xs text-sand leading-relaxed">${dish.desc}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex gap-2">
+              <button type="button" onclick="openDishModal('${dish.id}')" class="px-3 py-2.5 rounded-xl bg-mahogany border border-gold/30 text-xs text-ivory hover:border-gold cursor-pointer">
+                Provenance
+              </button>
+              <button type="button" onclick="addCatalogItem('${dish.id}', '${dish.name.replace(/'/g, "\\'")}', ${dish.price})" class="btn-gold flex-1 py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+                + Add Dish
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function setPackageFilter(filter) {
+      appState.packageFilter = filter;
+      document.querySelectorAll('.pkg-filter-btn').forEach((btn) => {
+        const active = btn.dataset.pkg === filter;
+        btn.className = active
+          ? 'pkg-filter-btn px-4 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-wider cursor-pointer'
+          : 'pkg-filter-btn px-4 py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs uppercase tracking-wider cursor-pointer';
+      });
+      renderPackages();
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packagesGrid');
+      if (!grid) return;
+      const items = appState.packageFilter === 'all' ? packagesCatalog : packagesCatalog.filter((p) => p.cat === appState.packageFilter);
+      grid.innerHTML = items
+        .map(
+          (pkg) => `
+          <article class="luminous-card overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="relative h-48 overflow-hidden">
+                <img src="${pkg.img}" alt="${pkg.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/90 border border-gold/45 text-goldBright text-[10px] font-bold uppercase tracking-wider">
+                  ${pkg.badge}
+                </span>
+              </div>
+              <div class="p-6 space-y-2">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">${pkg.name}</h3>
+                <p class="text-xs sm:text-sm text-sand leading-relaxed">${pkg.desc}</p>
+              </div>
+            </div>
+            <div class="mx-6 mb-6 pt-4 border-t border-gold/20 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-serif text-3xl font-bold text-goldBright">$${pkg.price}</span>
+                <span class="text-xs text-sand line-through ml-1.5">$${pkg.orig}</span>
+              </div>
+              <button type="button" onclick="addCatalogItem('${pkg.id}', '${pkg.name.replace(/'/g, "\\'")}', ${pkg.price})" class="btn-gold px-5 py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
+                Reserve Package
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. INTERACTIVE CALENDAR BOOKING & GUEST REVIEWS
+    // -----------------------------------------------------------------------
+    function renderBookingCalendar() {
+      const monthLabel = document.getElementById('calendarMonthLabel');
+      const daysGrid = document.getElementById('calendarDaysGrid');
+      const selectedDisp = document.getElementById('selectedCalendarDateDisplay');
+      if (!monthLabel || !daysGrid || !selectedDisp) return;
+      const { calendarYear, calendarMonth } = appState;
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      monthLabel.textContent = `${monthNames[calendarMonth]} ${calendarYear}`;
+
+      const firstDay = new Date(calendarYear, calendarMonth, 1).getDay();
+      const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-12"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dObj = new Date(calendarYear, calendarMonth, day);
+        const iso = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        if (!appState.selectedCalDateStr && dObj >= today) {
+          appState.selectedCalDateStr = iso;
+        }
+        const isPast = dObj < today;
+        const isSelected = appState.selectedCalDateStr === iso;
+        const isWeekend = dObj.getDay() === 5 || dObj.getDay() === 6;
+
+        html += `
+          <button
+            type="button"
+            ${isPast ? 'disabled' : `onclick="selectCalendarDay('${iso}')"`}
+            class="h-12 rounded-xl text-xs font-bold transition flex flex-col items-center justify-center ${
+              isPast
+                ? 'opacity-30 cursor-not-allowed bg-obsidian/40 text-sand'
+                : isSelected
+                ? 'bg-gold text-obsidian shadow-lg scale-105 cursor-pointer'
+                : isWeekend
+                ? 'bg-emerald-950/50 border border-emerald-400/35 text-ivory hover:border-gold cursor-pointer'
+                : 'bg-mahogany/75 border border-gold/20 text-ivory hover:border-gold cursor-pointer'
+            }"
+          >
+            <span>${day}</span>
+            ${!isPast && isWeekend ? '<span class="text-[8px] uppercase tracking-tighter text-goldBright">Prime</span>' : ''}
+          </button>
+        `;
+      }
+      daysGrid.innerHTML = html;
+      selectedDisp.textContent = `Selected Evening: ${appState.selectedCalDateStr}`;
+    }
+
+    function shiftBookingMonth(delta) {
+      appState.calendarMonth += delta;
+      if (appState.calendarMonth > 11) {
+        appState.calendarMonth = 0;
+        appState.calendarYear += 1;
+      } else if (appState.calendarMonth < 0) {
+        appState.calendarMonth = 11;
+        appState.calendarYear -= 1;
+      }
+      renderBookingCalendar();
+    }
+
+    function selectCalendarDay(iso) {
+      appState.selectedCalDateStr = iso;
+      renderBookingCalendar();
+    }
+
+    function confirmInlineCalendarBooking() {
+      const name = document.getElementById('calGuestName').value.trim() || (appState.vipUser ? appState.vipUser.name : 'Priyabrata Biswal Guest');
+      const guests = document.getElementById('calPartySize').value;
+      const time = document.getElementById('calTimeSlot').value;
+      const zone = document.getElementById('calRoomZone').value;
+      const code = 'AO-CAL-' + Math.floor(1000 + Math.random() * 9000);
+      triggerLiveBanner(`Calendar Pass ${code}: Confirmed for ${name} (${guests}) on ${appState.selectedCalDateStr} at ${time} • ${zone}.`);
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      if (!grid) return;
+      grid.innerHTML = guestReviews
+        .map(
+          (r) => `
+          <article class="luminous-card p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-goldBright">${r.rating}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-mahogany border border-gold/25 text-[10px] text-sand">${r.badge}</span>
+            </div>
+            <p class="text-sm text-ivory leading-relaxed">“${r.text}”</p>
+            <div class="text-xs font-semibold text-gold pt-2 border-t border-gold/15">${r.author}</div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function addGuestReview() {
+      const author = document.getElementById('reviewAuthorInput').value.trim() || 'SoHo Diner';
+      const text = document.getElementById('reviewTextInput').value.trim();
+      if (!text) return;
+      guestReviews.unshift({
+        author: `${author} • Verified Diner`,
+        rating: '5.0 ★',
+        badge: 'Just Posted',
+        text
+      });
+      document.getElementById('reviewTextInput').value = '';
+      renderReviews();
+      triggerLiveBanner(`Thank you, ${author}! Your 5-star review is now live on the Aurelia & Oak chronicle.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. CUSTOMER MEALS & PREFERENCES TRACKER, VOUCHERS & SUPPORT
+    // -----------------------------------------------------------------------
+    function renderOrderTracker() {
+      const titleEl = document.getElementById('trackerOrderTitle');
+      const stagesGrid = document.getElementById('trackerStagesGrid');
+      if (!titleEl || !stagesGrid) return;
+      const { title, stageIdx, stages } = appState.tracker;
+      titleEl.textContent = title;
+      stagesGrid.innerHTML = stages
+        .map((st, idx) => {
+          const done = idx <= stageIdx;
+          return `
+            <div class="p-3.5 rounded-xl border text-center transition ${
+              done ? 'bg-gold/20 border-gold text-goldBright font-bold shadow' : 'bg-obsidian/70 border-gold/15 text-sand'
+            }">
+              <div class="text-[10px] uppercase tracking-wider">Stage 0${idx + 1}</div>
+              <div class="text-xs mt-1">${st}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function trackOrderByCode() {
+      const code = document.getElementById('trackerSearchInput').value.trim().toUpperCase() || 'AO-8492';
+      appState.tracker.id = code;
+      appState.tracker.title = `Order #${code} • Custom Hearth & Cellar Selection`;
+      renderOrderTracker();
+    }
+
+    function advanceTrackerStage() {
+      appState.tracker.stageIdx = (appState.tracker.stageIdx + 1) % appState.tracker.stages.length;
+      renderOrderTracker();
+      triggerLiveBanner(`Order #${appState.tracker.id} updated: ${appState.tracker.stages[appState.tracker.stageIdx]}`);
+    }
+
+    function updatePalatePref(label, val, elId) {
+      document.getElementById(elId).textContent = `${val > 70 ? 'Rich' : val > 40 ? 'Balanced' : 'Delicate'} (${val}%)`;
+      document.getElementById('trackerPrefBadge').textContent = `Palate Updated: ${label} ${val}%`;
+    }
+
+    function renderFavoriteMeals() {
+      const container = document.getElementById('savedFavoriteMeals');
+      if (!container) return;
+      container.innerHTML = favoriteMealsData
+        .map(
+          (m, idx) => `
+          <div class="p-3 rounded-xl bg-obsidian/80 border border-gold/20 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-ivory">${m.name}</div>
+              <div class="text-[10px] text-sand">${m.note}</div>
+            </div>
+            <button type="button" onclick="addCatalogItem('fav-${idx}', '${m.name.replace(/'/g, "\\'")}', ${m.price})" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian font-bold text-[11px] cursor-pointer">
+              Reorder $${m.price}
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function selectVoucherDenom(amt) {
+      appState.voucherAmount = amt;
+      document.querySelectorAll('.voucher-amt-btn').forEach((btn) => {
+        const active = btn.textContent.replace(/[^0-9]/g, '') === String(amt);
+        btn.className = active
+          ? 'voucher-amt-btn py-2.5 rounded-xl bg-gold text-obsidian font-bold text-sm cursor-pointer'
+          : 'voucher-amt-btn py-2.5 rounded-xl bg-mahogany border border-gold/25 text-ivory font-bold text-sm cursor-pointer';
+      });
+    }
+
+    function issueVoucher() {
+      const recipient = document.getElementById('voucherRecipient').value.trim() || 'Honored Guest';
+      const code = 'AO-GIFT-' + Math.floor(10000 + Math.random() * 90000);
+      const msg = `Gilded $${appState.voucherAmount} Gift Voucher (${code}) issued for ${recipient}!`;
+      document.getElementById('voucherOutputMsg').textContent = msg;
+      triggerLiveBanner(msg);
+    }
+
+    function submitSupportTicket() {
+      const name = document.getElementById('supportGuestName').value.trim() || 'Guest';
+      const cat = document.getElementById('supportCategory').value;
+      const ticket = 'SUP-' + Math.floor(1000 + Math.random() * 9000);
+      const msg = `Priority Ticket ${ticket} (${cat}) received for ${name}. Our SoHo Maître D’ will reply within 5 minutes.`;
+      document.getElementById('supportOutputMsg').textContent = msg;
+      triggerLiveBanner(msg);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. MODALS (VIP PASSPORT, RESERVATION, DISH PROVENANCE & CART)
+    // -----------------------------------------------------------------------
+    function openLoginModal() {
+      document.getElementById('vipLoginModal').classList.remove('hidden');
+    }
+    function closeLoginModal() {
+      document.getElementById('vipLoginModal').classList.add('hidden');
+    }
+    function selectFlavorSeal(seal) {
+      appState.flavorSeal = seal;
+      document.querySelectorAll('.seal-btn').forEach((btn) => {
+        const active = btn.textContent.includes(seal);
+        btn.className = active
+          ? 'seal-btn px-3 py-2 rounded-xl bg-gold text-obsidian font-bold text-xs cursor-pointer'
+          : 'seal-btn px-3 py-2 rounded-xl bg-mahogany border border-gold/25 text-ivory text-xs cursor-pointer';
+      });
+    }
+    function submitVipLogin() {
+      const name = document.getElementById('vipGuestName').value.trim() || 'Priyabrata Biswal';
+      appState.vipUser = { name, seal: appState.flavorSeal };
+      document.getElementById('vipNavLabel').textContent = `${name.split(' ')[0]} • VIP`;
+      closeLoginModal();
+      triggerLiveBanner(`Welcome back, ${name}! Velvet Key Passport unlocked (${appState.flavorSeal} Seal • 15% Member Privilege active).`);
+    }
+    function demoVipLogin() {
+      document.getElementById('vipGuestName').value = 'Priyabrata Biswal';
+      submitVipLogin();
+    }
+
+    function openReservationModal(syncFromHero = false) {
+      if (syncFromHero) {
+        document.getElementById('resModalDate').value = document.getElementById('heroQuickDate').value;
+        document.getElementById('resModalTime').value = document.getElementById('heroQuickTime').value;
+        document.getElementById('resModalZone').value = document.getElementById('heroQuickZone').value;
+      }
+      document.getElementById('reservationModal').classList.remove('hidden');
+    }
+    function closeReservationModal() {
+      document.getElementById('reservationModal').classList.add('hidden');
+    }
+    function confirmModalReservation() {
+      const name = document.getElementById('resModalName').value.trim() || (appState.vipUser ? appState.vipUser.name : 'Honored Guest');
+      const date = document.getElementById('resModalDate').value || 'Tonight';
+      const time = document.getElementById('resModalTime').value;
+      const guests = document.getElementById('resModalGuests').value;
+      const zone = document.getElementById('resModalZone').value;
+      const code = 'AO-' + Math.floor(1000 + Math.random() * 9000);
+      closeReservationModal();
+      triggerLiveBanner(`Reservation Pass ${code} Confirmed: ${name} • ${guests} on ${date} at ${time} (${zone}).`);
+    }
+
+    function openDishModal(dishId) {
+      const dish = alaCarteMenu.find((d) => d.id === dishId);
+      if (!dish) return;
+      document.getElementById('dishModalImg').src = dish.img;
+      document.getElementById('dishModalBadge').textContent = dish.tag;
+      document.getElementById('dishModalTitle').textContent = dish.name;
+      document.getElementById('dishModalPrice').textContent = '$' + dish.price;
+      document.getElementById('dishModalDesc').textContent = dish.desc;
+      document.getElementById('dishModalProvenance').textContent = dish.provenance;
+      document.getElementById('dishModalPairing').textContent = dish.pairing;
+      document.getElementById('dishModalAddBtn').onclick = () => {
+        addCatalogItem(dish.id, dish.name, dish.price);
+        closeDishModal();
+      };
+      document.getElementById('dishModal').classList.remove('hidden');
+    }
+    function closeDishModal() {
+      document.getElementById('dishModal').classList.add('hidden');
+    }
+
+    function addCatalogItem(id, name, price) {
+      appState.cart.push({ uid: id + '-' + Date.now(), name, price });
+      updateCartUI();
+      triggerLiveBanner(`Added "${name}" ($${price}) to your Feast Bag.`);
+    }
+
+    function removeFromCart(uid) {
+      appState.cart = appState.cart.filter((i) => i.uid !== uid);
+      updateCartUI();
+    }
+
+    function applyBagPromoCode() {
+      const code = (document.getElementById('promoCodeInput').value || '').trim().toUpperCase();
+      const codes = { OAK20: 0.2, STEAL25: 0.25, VIP30: 0.3 };
+      const msgEl = document.getElementById('promoStatusMsg');
+      if (codes[code]) {
+        appState.discountRate = codes[code];
+        appState.appliedPromo = code;
+        msgEl.textContent = `${code} applied: ${Math.round(codes[code] * 100)}% off subtotal!`;
+        updateCartUI();
+      } else {
+        appState.discountRate = 0;
+        appState.appliedPromo = '';
+        msgEl.textContent = 'Try OAK20 (20% off), STEAL25 (25% off), or VIP30 (30% off).';
+        updateCartUI();
+      }
+    }
+
+    function updateCartUI() {
+      document.getElementById('navCartCount').textContent = appState.cart.length;
+      const list = document.getElementById('cartItemsList');
+      if (!appState.cart.length) {
+        list.innerHTML = `<p class="text-xs text-sand py-6 text-center">Your feast bag is empty. Add dishes, packages, or build a custom table!</p>`;
+      } else {
+        list.innerHTML = appState.cart
+          .map(
+            (item) => `
+            <div class="p-3 rounded-xl bg-obsidian/80 border border-gold/20 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-semibold text-ivory">${item.name}</div>
+                <div class="text-gold">$${item.price.toFixed(2)}</div>
+              </div>
+              <button type="button" onclick="removeFromCart('${item.uid}')" class="text-ember hover:text-ivory cursor-pointer">✕</button>
+            </div>
+          `
+          )
+          .join('');
+      }
+      const sub = appState.cart.reduce((s, i) => s + i.price, 0);
+      const disc = sub * (appState.discountRate || 0);
+      const afterDisc = Math.max(0, sub - disc);
+      const tax = afterDisc * 0.08875;
+      const discRow = document.getElementById('cartDiscountRow');
+      if (discRow) {
+        discRow.classList.toggle('hidden', disc <= 0);
+        discRow.classList.toggle('flex', disc > 0);
+      }
+      const discEl = document.getElementById('cartDiscount');
+      if (discEl) discEl.textContent = '-$' + disc.toFixed(2);
+      document.getElementById('cartSubtotal').textContent = '$' + sub.toFixed(2);
+      document.getElementById('cartTax').textContent = '$' + tax.toFixed(2);
+      document.getElementById('cartTotal').textContent = '$' + (afterDisc + tax).toFixed(2);
+    }
+
+    function openCartModal() {
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function submitBagAsTrackedOrder() {
+      if (!appState.cart.length) return;
+      const newCode = 'AO-' + Math.floor(1000 + Math.random() * 9000);
+      const summary = appState.cart.map((i) => i.name).slice(0, 2).join(' + ');
+      appState.tracker.id = newCode;
+      appState.tracker.title = `Order #${newCode} • ${summary}`;
+      appState.tracker.stageIdx = 0;
+      appState.cart = [];
+      updateCartUI();
+      renderOrderTracker();
+      closeCartModal();
+      document.getElementById('trackerSearchInput').value = newCode;
+      document.getElementById('meals-tracker').scrollIntoView({ behavior: 'smooth' });
+      triggerLiveBanner(`Order #${newCode} dispatched to our White Oak Hearth kitchen! Live telemetry active.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. EMPATHETIC FEMALE VOICE & CHAT CONCIERGE (ENGLISH / HINDI / HINGLISH)
+    // -----------------------------------------------------------------------
+    function toggleAureliaChat(forceState) {
+      appState.aurelia.open = typeof forceState === 'boolean' ? forceState : !appState.aurelia.open;
+      document.getElementById('aureliaChatDrawer').classList.toggle('hidden', !appState.aurelia.open);
+    }
+
+    function changeAureliaLang(lang) {
+      appState.aurelia.lang = lang;
+      const greet =
+        lang === 'hi-IN'
+          ? 'नमस्ते! मैं ऑरेलिया हूँ। बताइए आज शाम आपका मूड कैसा है? मैं आपके लिए सबसे बेहतरीन व्यंजन या कैंडललाइट टेबल सजा सकती हूँ।'
+          : lang === 'hinglish'
+          ? 'Namaste! Main Aurelia hoon. Aaj aapka mood kaisa hai? Romantic dinner, comfort food, ya celebratory feast—bataiye, main aapke liye best suggest karti hoon!'
+          : 'I have switched to English. Tell me about your mood or craving tonight, and I will thoughtfully curate dishes or arrange your table.';
+      addAureliaBubble('bot', greet);
+      speakAurelia(greet);
+    }
+
+    function toggleAureliaVoice() {
+      appState.aurelia.voiceEnabled = !appState.aurelia.voiceEnabled;
+      document.getElementById('aureliaVoiceToggle').textContent = appState.aurelia.voiceEnabled ? '🔊 On' : '🔇 Off';
+      if (!appState.aurelia.voiceEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakAurelia(text) {
+      if (!appState.aurelia.voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/[✨🕯️🍲🥂🌹🔥🔑•]/g, '');
+      const utter = new SpeechSynthesisUtterance(clean);
+      const voices = window.speechSynthesis.getVoices();
+      const targetLang = appState.aurelia.lang === 'hi-IN' ? 'hi' : 'en';
+
+      // Prioritize soft, warm female voices
+      const femaleVoice =
+        voices.find((v) => v.lang.toLowerCase().includes(targetLang) && /female|samantha|victoria|karen|moira|zira|google हिन्दी|lekha|veena|aria|jenny/i.test(v.name)) ||
+        voices.find((v) => /female|samantha|victoria|zira|aria|jenny|lekha/i.test(v.name)) ||
+        voices.find((v) => v.lang.toLowerCase().includes(targetLang));
+
+      if (femaleVoice) utter.voice = femaleVoice;
+      utter.pitch = 1.12;
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function addAureliaBubble(sender, text) {
+      const box = document.getElementById('aureliaMessages');
+      const div = document.createElement('div');
+      div.className =
+        sender === 'user'
+          ? 'ml-8 p-3 rounded-2xl rounded-br-sm bg-gold text-obsidian font-medium'
+          : 'mr-6 p-3.5 rounded-2xl rounded-bl-sm bg-mahogany border border-gold/30 text-ivory';
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendAureliaPrompt(prompt) {
+      document.getElementById('aureliaInput').value = prompt;
+      handleAureliaSubmit(new Event('submit'));
+    }
+
+    function handleAureliaSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('aureliaInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = '';
+      addAureliaBubble('user', raw);
+
+      const q = raw.toLowerCase();
+      const lang = appState.aurelia.lang;
+      let reply = '';
+
+      // Empathetic Mood & Suggestion Engine (Never auto-books without asking!)
+      if (/romantic|date|anniversary|couple|pyaar|love/.test(q)) {
+        setPackageFilter('couple');
+        document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+        reply =
+          lang === 'hi-IN'
+            ? 'कितना प्यारा अवसर है! एक रोमांटिक शाम के लिए मैं हमारी "वेलवेट रोज़ एंड कैंडललाइट एस्केप" या रोज़ पेटल एल्कोव में 45-डे ड्राय-एज्ड रिबआई और 24K गोल्ड लावा सूफ्ले का सुझाव दूँगी। क्या मैं आपके लिए दो कुर्सियों और मोमबत्तियों वाली टेबल सजाऊँ?'
+            : lang === 'hinglish'
+            ? 'Kitna lovely mood hai! Romantic evening ke liye main aapko humara Velvet Rose & Candlelight Package suggest karungi, saath mein 24K Gold Lava Soufflé aur Rosé Champagne. Kya main aapke liye 2 chairs aur flickering candles ke saath table set kar doon?'
+            : 'How wonderful—a romantic evening calls for warm candlelight and intimacy. I warmly recommend our Velvet Rose & Candlelight Escape for Two, paired with the 24K Gold Valrhona Lava Soufflé. Would you like me to set a 2-chair candlelit table for you to preview?';
+      } else if (/comfort|tired|thak|warm|cozy|halka|sukoon/.test(q)) {
+        setMenuCategory('hearth');
+        document.getElementById('alacarte').scrollIntoView({ behavior: 'smooth' });
+        reply =
+          lang === 'hi-IN'
+            ? 'जब मन सुकून चाहता है, तो हमारा ब्लैक ट्रफल और वाइल्ड मशरूम रिसोट्टो या ओक-स्मोक्ड डक ब्रेस्ट बेहद आरामदायक लगता है। क्या आप चाहेंगे कि मैं इसे आपके बैग में जोड़ दूँ?'
+            : lang === 'hinglish'
+            ? 'Jab aapko comfort aur warmth chahiye ho, toh humara Black Truffle & Wild Mushroom Risotto ya Oak-Smoked Rohan Duck Breast dil ko bahut sukoon deta hai. Bataiye, kya main inmein se kuch aapke bag mein add kar doon?'
+            : 'When you’re craving warmth and comfort, nothing soothes quite like our creamy Black Truffle & Wild Mushroom Risotto or the Oak-Smoked Rohan Duck Breast. Shall I add either of those to your feast bag, or keep exploring?';
+      } else if (/celebrat|party|jashn|birthday|friends|group|happy/.test(q)) {
+        setPackageFilter('event');
+        document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+        reply =
+          lang === 'hinglish'
+            ? 'Jashn ka mood hai toh Grand SoHo Celebration Table ya Twilight Hearth Steal Deal best rahegi! Ismein Lobster Thermidor aur celebration cake bhi shaamil hai. Kitne guests ke liye plan kar rahe hain aap?'
+            : 'That calls for a toast! For a celebratory mood, I suggest our Grand SoHo Celebration Table featuring Maine Lobster Thermidor and vintage champagne—or our Twilight Hearth Steal Deal if you want extraordinary value. How many guests will be celebrating with you?';
+      } else if (/table|candle|wine|chair|build|saja/.test(q)) {
+        const countMatch = q.match(/\d+/);
+        const count = countMatch ? Math.min(12, Math.max(1, parseInt(countMatch[0], 10))) : 2;
+        updateChairCount(count, true);
+        addTableProp(0); // Candle
+        addTableProp(1); // Wine
+        document.getElementById('table-architect').scrollIntoView({ behavior: 'smooth' });
+        reply =
+          lang === 'hinglish'
+            ? `Maine aapke liye ${count} chairs ke saath ek khoobsurat table par flickering beeswax candle aur Napa Cabernet wine glass rakh diya hai! Aap upar canvas par aur dishes bhi drag kar sakte hain.`
+            : `I’ve arranged a table with ${count} velvet chairs, a flickering beeswax candle, and a crystal glass of Napa Cabernet on the live studio above. Feel free to drag more dishes onto the table!`;
+      } else if (/steal|deal|discount|offer|sasta/.test(q)) {
+        setPackageFilter('steal');
+        document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+        reply =
+          lang === 'hinglish'
+            ? 'Zaroor! Maine aapke liye humari Twilight Hearth Steal Deal khol di hai jismein aapko 38% ki bachat milti hai. Kya main isse aapke bag mein add kar doon?'
+            : 'I’ve pulled up our Twilight Hearth Steal Deal where you save 38% on a three-course wood-fired evening. Would you like me to add it to your bag?';
+      } else if (/book|reserve/.test(q)) {
+        openReservationModal(true);
+        reply =
+          lang === 'hinglish'
+            ? 'Maine aapke liye reservation card khol diya hai taaki aap apni pasand ki date, time aur dining zone chuno—aur phir hum turant confirm kar denge!'
+            : 'I’ve opened the reservation concierge card so you can confirm your preferred date, time, and dining room zone whenever you’re ready.';
+      } else {
+        reply =
+          lang === 'hi-IN'
+            ? 'मैं आपकी पूरी मदद करने के लिए यहाँ हूँ। आप मुझे अपना मूड बता सकते हैं—जैसे रोमांटिक, सुकून भरा, या जश्न—और मैं आपके लिए खास व्यंजन सुझाऊँगी!'
+            : lang === 'hinglish'
+            ? 'Main aapki poori help karne ke liye yahan hoon! Aap mujhe apna mood bata sakte hain—jaise romantic, comfort food, ya party—aur main aapke liye best dishes aur packages suggest karungi.'
+            : 'I’d love to guide your evening! Tell me what kind of mood you’re in—romantic, cozy comfort, or celebratory—or ask me to set a candlelit table or show our steal deals.';
+      }
+
+      addAureliaBubble('bot', reply);
+      speakAurelia(reply);
+    }
+
+    function startAureliaVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        addAureliaBubble('bot', 'Voice input is not supported in this browser, please type your message below.');
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = appState.aurelia.lang === 'hi-IN' ? 'hi-IN' : 'en-US';
+      const micBtn = document.getElementById('aureliaMicBtn');
+      micBtn.classList.add('animate-pulse');
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('aureliaInput').value = transcript;
+        handleAureliaSubmit(new Event('submit'));
+      };
+      rec.onend = () => micBtn.classList.remove('animate-pulse');
+      rec.start();
+    }
+  </script>
+</body>
+</html>
